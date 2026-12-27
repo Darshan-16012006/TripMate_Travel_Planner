@@ -1,0 +1,472 @@
+/* ============================================================
+   TripMate – Smart Travel Planner Premium Design System
+   Uses explicit CSS Custom Properties for GUARANTEED Light & Dark
+   Mode switching across every page, card, form, modal, and table.
+   ============================================================ */
+
+:root,
+html[data-theme="light"] {
+  color-scheme: light;
+  --tm-bg: #f4f8fb;
+  --tm-bg-alt: #eaf2f8;
+  --tm-surface: #ffffff;
+  --tm-surface-muted: #f1f5f9;
+  --tm-surface-hover: #f8fafc;
+  --tm-nav-bg: rgba(255, 255, 255, 0.88);
+  --tm-border: #e2e8f0;
+  --tm-border-strong: #cbd5e1;
+  --tm-text: #0f172a;
+  --tm-text-secondary: #334155;
+  --tm-text-muted: #64748b;
+  --tm-input-bg: #f8fafc;
+  --tm-input-border: #cbd5e1;
+  --tm-table-head: #f1f5f9;
+  --tm-footer-bg: #0b1426;
+  --tm-footer-text: #cbd5e1;
+  --tm-footer-muted: #94a3b8;
+  --tm-shadow-sm: 0 2px 10px -2px rgba(15, 23, 42, 0.06);
+  --tm-shadow-md: 0 12px 30px -10px rgba(15, 23, 42, 0.12);
+  --tm-shadow-lg: 0 24px 55px -18px rgba(2, 132, 199, 0.22);
+  --tm-primary: #0284c7;
+  --tm-teal: #0d9488;
+  --tm-accent: #f59e0b;
+  --tm-pill-bg: #e0f2fe;
+  --tm-pill-text: #0369a1;
+  --tm-skeleton-a: #e2e8f0;
+  --tm-skeleton-b: #f1f5f9;
+}
+
+html.dark,
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --tm-bg: #0b1220;
+  --tm-bg-alt: #0f192d;
+  --tm-surface: #131f33;
+  --tm-surface-muted: #1a2942;
+  --tm-surface-hover: #1e2f4b;
+  --tm-nav-bg: rgba(11, 18, 32, 0.88);
+  --tm-border: #23334d;
+  --tm-border-strong: #324769;
+  --tm-text: #f1f5f9;
+  --tm-text-secondary: #cbd5e1;
+  --tm-text-muted: #94a3b8;
+  --tm-input-bg: #0e1729;
+  --tm-input-border: #2b3f5e;
+  --tm-table-head: #0f192c;
+  --tm-footer-bg: #070d18;
+  --tm-footer-text: #cbd5e1;
+  --tm-footer-muted: #94a3b8;
+  --tm-shadow-sm: 0 4px 16px -4px rgba(0, 0, 0, 0.35);
+  --tm-shadow-md: 0 18px 36px -12px rgba(0, 0, 0, 0.55);
+  --tm-shadow-lg: 0 28px 65px -16px rgba(2, 132, 199, 0.32);
+  --tm-primary: #38bdf8;
+  --tm-teal: #2dd4bf;
+  --tm-accent: #fbbf24;
+  --tm-pill-bg: rgba(14, 165, 233, 0.16);
+  --tm-pill-text: #7dd3fc;
+  --tm-skeleton-a: #1a2942;
+  --tm-skeleton-b: #243859;
+}
+
+/* Base typography & guaranteed theme backgrounds */
+html {
+  scroll-behavior: smooth;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--tm-bg);
+  color: var(--tm-text);
+}
+
+body {
+  background-color: var(--tm-bg) !important;
+  color: var(--tm-text) !important;
+  animation: tmPageEnter 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+h1, h2, h3, .font-display {
+  font-family: 'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+/* Smooth transition while toggling theme */
+html.tm-theme-animating,
+html.tm-theme-animating *,
+html.tm-theme-animating *::before,
+html.tm-theme-animating *::after {
+  transition: background-color 0.28s ease, border-color 0.28s ease, color 0.22s ease, box-shadow 0.28s ease !important;
+}
+
+/* Semantic surface classes — bulletproof Light/Dark support */
+.tm-section-alt {
+  background-color: var(--tm-bg-alt);
+  border-color: var(--tm-border);
+}
+
+.tm-surface {
+  background-color: var(--tm-surface) !important;
+  border-color: var(--tm-border) !important;
+  color: var(--tm-text) !important;
+  box-shadow: var(--tm-shadow-sm);
+}
+
+.tm-surface-muted {
+  background-color: var(--tm-surface-muted) !important;
+  border-color: var(--tm-border) !important;
+  color: var(--tm-text) !important;
+}
+
+.tm-border {
+  border-color: var(--tm-border) !important;
+}
+
+.tm-heading {
+  color: var(--tm-text) !important;
+}
+
+.tm-text-secondary {
+  color: var(--tm-text-secondary) !important;
+}
+
+.tm-muted {
+  color: var(--tm-text-muted) !important;
+}
+
+.tm-input {
+  background-color: var(--tm-input-bg) !important;
+  border-color: var(--tm-input-border) !important;
+  color: var(--tm-text) !important;
+}
+
+.tm-input::placeholder {
+  color: var(--tm-text-muted) !important;
+  opacity: 0.85;
+}
+
+.tm-input:focus {
+  border-color: #0ea5e9 !important;
+  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.18);
+  outline: none;
+}
+
+.tm-table-head {
+  background-color: var(--tm-table-head) !important;
+  color: var(--tm-text-muted) !important;
+  border-color: var(--tm-border) !important;
+}
+
+.tm-table-row {
+  border-color: var(--tm-border) !important;
+}
+
+.tm-table-row:hover {
+  background-color: var(--tm-surface-hover) !important;
+}
+
+/* Navbar glass */
+.tm-navbar {
+  background-color: var(--tm-nav-bg) !important;
+  border-bottom: 1px solid var(--tm-border) !important;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.tm-footer {
+  background-color: var(--tm-footer-bg) !important;
+  color: var(--tm-footer-text) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Dropdown & mobile menu */
+.tm-dropdown {
+  background-color: var(--tm-surface) !important;
+  border: 1px solid var(--tm-border) !important;
+  box-shadow: var(--tm-shadow-md);
+}
+
+/* Theme Toggle Pill */
+.tm-theme-btn {
+  background-color: var(--tm-surface-muted);
+  border: 1px solid var(--tm-border-strong);
+  color: var(--tm-text);
+  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.tm-theme-btn:hover {
+  border-color: #0ea5e9;
+  transform: translateY(-1px);
+}
+
+/* Signature Buttons */
+.tm-btn-primary {
+  background: linear-gradient(135deg, #0284c7 0%, #0d9488 100%);
+  color: #ffffff !important;
+  box-shadow: 0 10px 24px -10px rgba(2, 132, 199, 0.65);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, filter 0.22s ease;
+}
+
+.tm-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 30px -10px rgba(2, 132, 199, 0.72);
+  filter: brightness(1.05);
+}
+
+.tm-btn-primary:active {
+  transform: translateY(0px);
+}
+
+.tm-btn-outline {
+  background-color: var(--tm-surface);
+  border: 1px solid var(--tm-border-strong);
+  color: var(--tm-text) !important;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.tm-btn-outline:hover {
+  border-color: #0284c7;
+  background-color: var(--tm-surface-hover);
+  transform: translateY(-1px);
+}
+
+/* Cards */
+.tm-card {
+  background-color: var(--tm-surface);
+  border: 1px solid var(--tm-border);
+  box-shadow: var(--tm-shadow-sm);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.25s ease;
+}
+
+.tm-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--tm-shadow-lg);
+  border-color: rgba(14, 165, 233, 0.45);
+}
+
+.tm-card-img {
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tm-card:hover .tm-card-img {
+  transform: scale(1.07);
+}
+
+/* Nav link pill */
+.tm-nav-link {
+  color: var(--tm-text-secondary);
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.tm-nav-link:hover {
+  background-color: var(--tm-surface-muted);
+  color: var(--tm-text);
+}
+
+.tm-nav-link.active {
+  background-color: var(--tm-pill-bg);
+  color: var(--tm-pill-text);
+  font-weight: 700;
+}
+
+/* Gradient text helper */
+.tm-gradient-text {
+  background: linear-gradient(135deg, #38bdf8 0%, #2dd4bf 55%, #fbbf24 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Decorative subtle dot pattern for hero/CTA accents */
+.tm-dot-pattern {
+  background-image: radial-gradient(rgba(14, 165, 233, 0.16) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Hero slow Ken Burns zoom */
+@keyframes tmKenBurns {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.08); }
+}
+
+.tm-ken-burns {
+  animation: tmKenBurns 22s ease-in-out infinite alternate;
+}
+
+/* Page entry animation */
+@keyframes tmPageEnter {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Fade up */
+@keyframes tmFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: tmFadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-fade-up-delay-1 {
+  animation: tmFadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+
+.animate-fade-up-delay-2 {
+  animation: tmFadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
+}
+
+/* Scroll Reveal */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-reveal].tm-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Floating hero accent card */
+@keyframes tmFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+.animate-float {
+  animation: tmFloat 5.5s ease-in-out infinite;
+}
+
+/* Toast notifications */
+@keyframes tmToastIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.tm-toast {
+  animation: tmToastIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Loading skeleton shimmer */
+@keyframes tmShimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.tm-skeleton {
+  background: linear-gradient(90deg, var(--tm-skeleton-a) 25%, var(--tm-skeleton-b) 50%, var(--tm-skeleton-a) 75%);
+  background-size: 200% 100%;
+  animation: tmShimmer 1.4s ease-in-out infinite;
+}
+
+/* Modal entrance */
+@keyframes tmModalIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.tm-modal-card {
+  animation: tmModalIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Admin sidebar active item */
+.admin-tab-btn {
+  color: var(--tm-text-secondary);
+}
+
+.admin-tab-btn:hover {
+  background-color: var(--tm-surface-muted);
+  color: var(--tm-text);
+}
+
+.admin-tab-btn.active {
+  background: linear-gradient(135deg, #0284c7, #0d9488) !important;
+  color: #ffffff !important;
+  box-shadow: 0 10px 22px -8px rgba(2, 132, 199, 0.55);
+}
+
+/* Line clamp */
+.line-clamp-1 {
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Ensure white CTA pills and photo badges keep crisp contrast in Dark Mode */
+.tm-white-pill {
+  background-color: rgba(255, 255, 255, 0.95) !important;
+  color: #0369a1 !important;
+}
+
+.tm-heart-badge {
+  background-color: rgba(255, 255, 255, 0.92) !important;
+}
+
+/* Fix Tailwind native select options in Dark Mode */
+html[data-theme="dark"] select option {
+  background-color: #0e1729;
+  color: #f1f5f9;
+}
+
+/* Ensure subtle custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #94a3b8;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
+
+/* Print styles */
+@media print {
+  header, footer, .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+}

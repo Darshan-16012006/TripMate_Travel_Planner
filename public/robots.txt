@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /my-trips
+Disallow: /favourites
+Disallow: /api/
+
+Sitemap: https://your-tripmate-app.vercel.app/sitemap.xml

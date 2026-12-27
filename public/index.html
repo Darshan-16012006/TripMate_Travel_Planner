@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TripMate – Discover Your Next Adventure | Smart Travel Planner</title>
+  <meta name="description" content="TripMate is a modern travel planning and management platform. Explore curated destinations, calculate smart trip budgets, plan itineraries, and track expenses effortlessly." />
+  <meta name="keywords" content="TripMate, travel planner, discover destinations, India travel, budget calculator, trip management, Goa, Manali, Jaipur, Kerala, Udaipur, Darjeeling" />
+  <meta property="og:title" content="TripMate – Discover Your Next Adventure" />
+  <meta property="og:description" content="Explore destinations, calculate trip budgets, save favourites, and plan unforgettable adventures with TripMate." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="TripMate" />
+  <meta property="og:image" content="https://commons.wikimedia.org/wiki/Special:FilePath/Lake_Pichola_Udaipur.jpg?width=1200" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/js/theme.js"></script>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="min-h-screen flex flex-col">
+  <header id="tm-navbar"></header>
+
+  <main class="flex-1">
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden bg-slate-950 min-h-[600px] lg:min-h-[650px] flex items-center">
+      <img
+        src="https://commons.wikimedia.org/wiki/Special:FilePath/Lake_Pichola_Udaipur.jpg?width=1200"
+        alt="Lake Pichola and royal heritage palaces at golden hour in Udaipur, India"
+        class="tm-ken-burns absolute inset-0 w-full h-full object-cover opacity-55"
+        onerror="this.style.display='none';"
+      />
+      <div class="absolute inset-0 bg-gradient-to-br from-slate-950/90 via-sky-950/75 to-teal-950/70"></div>
+      <div class="absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-teal-500/20 blur-3xl pointer-events-none"></div>
+      <div class="absolute -top-24 right-0 w-96 h-96 rounded-full bg-sky-500/20 blur-3xl pointer-events-none"></div>
+
+      <div class="relative max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <!-- Hero Left Copy -->
+          <div class="lg:col-span-8 animate-fade-up">
+            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-teal-200 text-xs font-bold uppercase tracking-wider backdrop-blur-md">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              Smart Travel Planning &amp; Expense Management
+            </span>
+
+            <h1 class="mt-5 font-display text-4xl sm:text-5xl lg:text-6xl xl:text-[64px] font-extrabold text-white leading-[1.06] tracking-tight">
+              Discover Your <span class="tm-gradient-text">Next Adventure</span>
+            </h1>
+
+            <p class="mt-5 text-base sm:text-lg text-slate-200/95 max-w-2xl leading-relaxed">
+              Explore breathtaking destinations across India, estimate realistic budgets in seconds, build effortless itineraries, and keep every trip expense neatly organized with TripMate.
+            </p>
+
+            <!-- Premium Floating Search Bar -->
+            <form id="hero-search-form" class="mt-8 p-2.5 rounded-3xl bg-white/95 dark:bg-slate-900/90 backdrop-blur-xl shadow-2xl border border-white/30 flex flex-col md:flex-row gap-2 max-w-3xl">
+              <div class="flex-1 flex items-center gap-2.5 px-3.5 py-2.5">
+                <svg class="w-5 h-5 text-sky-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+                </svg>
+                <input
+                  type="text"
+                  id="hero-search-input"
+                  placeholder="Where do you want to go? (Goa, Manali, Jaipur...)"
+                  class="w-full bg-transparent text-slate-900 dark:text-white placeholder-slate-500 text-sm font-medium focus:outline-none"
+                />
+              </div>
+
+              <div class="md:w-44 flex items-center border-t md:border-t-0 md:border-l border-slate-200 dark:border-slate-700 px-3 py-2">
+                <select id="hero-category-select" class="w-full bg-transparent text-slate-700 dark:text-slate-200 text-sm font-semibold focus:outline-none cursor-pointer">
+                  <option value="all">All Categories</option>
+                </select>
+              </div>
+
+              <button type="submit" class="tm-btn-primary px-6 py-3 rounded-2xl text-sm font-bold whitespace-nowrap cursor-pointer">
+                Explore Destinations
+              </button>
+            </form>
+
+            <div class="mt-7 flex flex-wrap items-center gap-3">
+              <a href="/plan-trip" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white text-sm font-semibold backdrop-blur-md transition">
+                <svg class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+                Plan My Trip
+              </a>
+              <a href="/budget-calculator" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-slate-100 text-sm font-semibold backdrop-blur-md transition">
+                <svg class="w-4 h-4 text-teal-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+                Try Budget Calculator
+              </a>
+            </div>
+          </div>
+
+          <!-- Hero Right Floating Highlight Card -->
+          <div class="hidden lg:block lg:col-span-4 animate-float">
+            <div class="rounded-3xl bg-white/12 backdrop-blur-xl border border-white/25 p-5 shadow-2xl text-white">
+              <div class="relative h-44 rounded-2xl overflow-hidden">
+                <img
+                  src="https://commons.wikimedia.org/wiki/Special:FilePath/Alleppey.jpg?width=1200"
+                  alt="Peaceful Kerala backwaters houseboat cruise"
+                  class="w-full h-full object-cover"
+                  onerror="this.src='/images/placeholder.svg';"
+                />
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-teal-500 text-white text-[10px] font-extrabold uppercase tracking-wider">Featured Escape</span>
+              </div>
+              <div class="mt-4">
+                <p class="text-xs text-teal-200 font-semibold uppercase tracking-wider">Live Platform Sync</p>
+                <h3 class="mt-1 font-display text-xl font-bold">Plan, Save &amp; Track Trips</h3>
+                <p class="mt-1 text-xs text-slate-200/85 leading-relaxed">Real destinations, budgets &amp; expenses securely saved in Supabase PostgreSQL.</p>
+                <div class="mt-4 grid grid-cols-2 gap-2.5 text-center">
+                  <div class="p-2.5 rounded-2xl bg-white/10 border border-white/15">
+                    <p id="hero-stat-dest" class="text-xl font-extrabold text-sky-300">8+</p>
+                    <p class="text-[10px] uppercase tracking-wider text-slate-200">Destinations</p>
+                  </div>
+                  <div class="p-2.5 rounded-2xl bg-white/10 border border-white/15">
+                    <p id="hero-stat-cat" class="text-xl font-extrabold text-teal-300">6+</p>
+                    <p class="text-[10px] uppercase tracking-wider text-slate-200">Categories</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust & Highlights Strip -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-10 relative z-10">
+      <div class="tm-surface border rounded-3xl p-5 sm:p-6 grid grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-2xl bg-sky-500/15 text-sky-500 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <div>
+            <p class="text-sm font-extrabold tm-heading">Curated Places</p>
+            <p class="text-xs tm-muted">Updated live by Admin</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-2xl bg-teal-500/15 text-teal-500 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <div>
+            <p class="text-sm font-extrabold tm-heading">Budget Estimator</p>
+            <p class="text-xs tm-muted">Clear cost breakdowns</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-2xl bg-amber-500/15 text-amber-500 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+          </div>
+          <div>
+            <p class="text-sm font-extrabold tm-heading">Expense Tracking</p>
+            <p class="text-xs tm-muted">Stay within budget</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-2xl bg-indigo-500/15 text-indigo-500 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+          </div>
+          <div>
+            <p class="text-sm font-extrabold tm-heading">Secure &amp; Private</p>
+            <p class="text-xs tm-muted">Supabase RLS + Auth</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Browse by Category -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-6" data-reveal>
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-teal-600 dark:text-teal-400">Travel Styles</span>
+          <h2 class="mt-1 font-display text-3xl sm:text-4xl font-extrabold tm-heading">Browse by Experience</h2>
+          <p class="mt-1.5 text-sm tm-muted">Pick your ideal vibe — sunny shores, misty peaks, or timeless heritage.</p>
+        </div>
+        <a href="/explore" class="text-sm font-bold text-sky-600 dark:text-sky-400 hover:underline">View all categories &rarr;</a>
+      </div>
+
+      <div id="home-categories" class="mt-8 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+        <div class="h-24 rounded-2xl tm-skeleton"></div>
+        <div class="h-24 rounded-2xl tm-skeleton"></div>
+        <div class="h-24 rounded-2xl tm-skeleton"></div>
+        <div class="h-24 rounded-2xl tm-skeleton"></div>
+        <div class="h-24 rounded-2xl tm-skeleton"></div>
+        <div class="h-24 rounded-2xl tm-skeleton"></div>
+      </div>
+    </section>
+
+    <!-- Popular Destinations (Dynamic from Supabase) -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16" data-reveal>
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-sky-600 dark:text-sky-400">Handpicked For You</span>
+          <h2 class="mt-1 font-display text-3xl sm:text-4xl font-extrabold tm-heading">Popular Destinations</h2>
+          <p class="mt-1.5 text-sm tm-muted">Loaded live from our Supabase database — any new destination added by Admin appears automatically.</p>
+        </div>
+        <a href="/explore" class="tm-btn-outline inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl text-sm font-bold shrink-0">
+          Explore All Destinations
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+
+      <div id="home-destinations-grid" class="mt-9 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="rounded-3xl tm-surface border overflow-hidden"><div class="h-56 tm-skeleton"></div><div class="p-5 space-y-3"><div class="h-4 w-3/4 rounded tm-skeleton"></div><div class="h-10 w-full rounded tm-skeleton"></div></div></div>
+        <div class="rounded-3xl tm-surface border overflow-hidden"><div class="h-56 tm-skeleton"></div><div class="p-5 space-y-3"><div class="h-4 w-3/4 rounded tm-skeleton"></div><div class="h-10 w-full rounded tm-skeleton"></div></div></div>
+        <div class="rounded-3xl tm-surface border overflow-hidden"><div class="h-56 tm-skeleton"></div><div class="p-5 space-y-3"><div class="h-4 w-3/4 rounded tm-skeleton"></div><div class="h-10 w-full rounded tm-skeleton"></div></div></div>
+        <div class="rounded-3xl tm-surface border overflow-hidden"><div class="h-56 tm-skeleton"></div><div class="p-5 space-y-3"><div class="h-4 w-3/4 rounded tm-skeleton"></div><div class="h-10 w-full rounded tm-skeleton"></div></div></div>
+      </div>
+    </section>
+
+    <!-- Why Choose TripMate -->
+    <section class="tm-section-alt border-y py-20" data-reveal>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto">
+          <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-teal-600 dark:text-teal-400">Built For Smart Travelers</span>
+          <h2 class="mt-2 font-display text-3xl sm:text-4xl font-extrabold tm-heading">Why Choose TripMate?</h2>
+          <p class="mt-3 text-sm sm:text-base tm-muted">Everything you need to move from travel inspiration to a well-budgeted, stress-free itinerary.</p>
+        </div>
+
+        <div class="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div class="tm-card rounded-3xl p-7">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-sky-500 to-sky-600 text-white flex items-center justify-center shadow-md">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+            </div>
+            <h3 class="mt-5 font-display text-xl font-bold tm-heading">Effortless Trip Planning</h3>
+            <p class="mt-2 text-sm tm-muted leading-relaxed">Create personalized trips in seconds by choosing your destination, travel dates, duration, and group size — editable anytime.</p>
+          </div>
+
+          <div class="tm-card rounded-3xl p-7">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-teal-500 to-emerald-600 text-white flex items-center justify-center shadow-md">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+            </div>
+            <h3 class="mt-5 font-display text-xl font-bold tm-heading">Smart Budget Calculator</h3>
+            <p class="mt-2 text-sm tm-muted leading-relaxed">Compare Budget, Standard, and Luxury estimates across stay, transport, food, and activities with visual cost breakdowns.</p>
+          </div>
+
+          <div class="tm-card rounded-3xl p-7">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-500 text-white flex items-center justify-center shadow-md">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+            </div>
+            <h3 class="mt-5 font-display text-xl font-bold tm-heading">Real-Time Expense Tracking</h3>
+            <p class="mt-2 text-sm tm-muted leading-relaxed">Log every booking, meal, and ticket under each trip and watch live progress bars keep you comfortably inside your budget.</p>
+          </div>
+
+          <div class="tm-card rounded-3xl p-7">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-rose-500 to-pink-600 text-white flex items-center justify-center shadow-md">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+            </div>
+            <h3 class="mt-5 font-display text-xl font-bold tm-heading">Wishlist &amp; Favourites</h3>
+            <p class="mt-2 text-sm tm-muted leading-relaxed">Bookmark your dream destinations with one click and revisit them anytime from your personal cloud-synced Favourites page.</p>
+          </div>
+
+          <div class="tm-card rounded-3xl p-7">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-500 to-blue-600 text-white flex items-center justify-center shadow-md">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"/></svg>
+            </div>
+            <h3 class="mt-5 font-display text-xl font-bold tm-heading">Supabase Cloud Persistence</h3>
+            <p class="mt-2 text-sm tm-muted leading-relaxed">Every destination, uploaded photo, trip, and expense lives securely in Supabase PostgreSQL &amp; Storage with Row Level Security.</p>
+          </div>
+
+          <div class="tm-card rounded-3xl p-7">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-cyan-500 to-sky-600 text-white flex items-center justify-center shadow-md">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+            </div>
+            <h3 class="mt-5 font-display text-xl font-bold tm-heading">Seamless Light &amp; Dark Mode</h3>
+            <p class="mt-2 text-sm tm-muted leading-relaxed">Plan comfortably day or night with an instant theme switcher across every page, dashboard, form, card, and table.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Editorial Split CTA -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20" data-reveal>
+      <div class="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-sky-700 via-sky-600 to-teal-600 text-white shadow-2xl p-8 sm:p-12 lg:p-16">
+        <div class="absolute -right-20 -top-20 w-72 h-72 rounded-full bg-white/10 blur-3xl pointer-events-none"></div>
+        <div class="relative grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-7">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-white/15 text-xs font-bold uppercase tracking-wider">Start For Free</span>
+            <h2 class="mt-4 font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight">Turn Your Bucket List Into Real Trips</h2>
+            <p class="mt-4 text-sky-100 text-sm sm:text-base max-w-xl leading-relaxed">
+              Create your TripMate account to save unlimited itineraries, track every travel rupee, and unlock a personalized travel dashboard.
+            </p>
+            <div class="mt-8 flex flex-wrap gap-3">
+              <a href="/register" class="tm-white-pill px-6 py-3.5 rounded-2xl font-extrabold text-sm hover:opacity-95 shadow-lg transition">
+                Create Free Account
+              </a>
+              <a href="/explore" class="px-6 py-3.5 rounded-2xl bg-slate-950/25 border border-white/30 text-white font-bold text-sm hover:bg-slate-950/40 transition">
+                Browse Destinations
+              </a>
+            </div>
+          </div>
+          <div class="lg:col-span-5 grid grid-cols-2 gap-3">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Hawa_Mahal_2011.jpg?width=1200" alt="Hawa Mahal palace facade in Jaipur" class="w-full h-40 object-cover rounded-2xl shadow-lg border border-white/20" onerror="this.src='/images/placeholder.svg';" />
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Palolem_beach.jpg?width=1200" alt="Palolem Beach coastline in Goa" class="w-full h-40 object-cover rounded-2xl shadow-lg border border-white/20 mt-6" onerror="this.src='/images/placeholder.svg';" />
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="tm-footer"></footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/components.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      const ui = window.TripMateUI;
+
+      // Hero search submission
+      document.getElementById('hero-search-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const q = document.getElementById('hero-search-input').value.trim();
+        const cat = document.getElementById('hero-category-select').value;
+        const params = new URLSearchParams();
+        if (q) params.set('search', q);
+        if (cat && cat !== 'all') params.set('category', cat);
+        window.location.href = params.toString() ? `/explore?${params.toString()}` : '/explore';
+      });
+
+      const favSet = new Set();
+      try {
+        const user = await window.TripMateAuth.loadUser();
+        if (user) {
+          const favRes = await ui.apiFetch('/api/favourites/ids');
+          (favRes.ids || []).forEach((id) => favSet.add(id));
+        }
+      } catch {
+        // guest user
+      }
+
+      const [catResult, destResult] = await Promise.allSettled([
+        ui.apiFetch('/api/categories'),
+        ui.apiFetch('/api/destinations?limit=8'),
+      ]);
+
+      const catGradients = [
+        'from-sky-500 to-cyan-500',
+        'from-teal-500 to-emerald-500',
+        'from-amber-500 to-orange-500',
+        'from-indigo-500 to-sky-500',
+        'from-emerald-500 to-teal-600',
+        'from-rose-500 to-amber-500',
+      ];
+
+      const catContainer = document.getElementById('home-categories');
+      const heroSelect = document.getElementById('hero-category-select');
+      if (catResult.status === 'fulfilled' && catResult.value.categories.length) {
+        const cats = catResult.value.categories;
+        document.getElementById('hero-stat-cat').textContent = `${cats.length}`;
+        heroSelect.innerHTML =
+          '<option value="all">All Categories</option>' +
+          cats.map((c) => `<option value="${ui.escapeHtml(c.slug)}">${ui.escapeHtml(c.name)}</option>`).join('');
+
+        catContainer.innerHTML = cats
+          .slice(0, 6)
+          .map(
+            (c, i) => `
+            <a href="/explore?category=${encodeURIComponent(c.slug)}"
+               class="tm-card group relative overflow-hidden rounded-2xl p-5 flex flex-col justify-between min-h-[108px]">
+              <span class="w-9 h-9 rounded-xl bg-gradient-to-br ${catGradients[i % catGradients.length]} text-white flex items-center justify-center shadow-sm">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/></svg>
+              </span>
+              <span class="mt-3 font-display font-bold text-base tm-heading group-hover:text-sky-500 transition">${ui.escapeHtml(c.name)}</span>
+            </a>`
+          )
+          .join('');
+      } else {
+        catContainer.innerHTML = '<p class="col-span-full text-sm tm-muted">Categories will load once Supabase is connected.</p>';
+      }
+
+      const grid = document.getElementById('home-destinations-grid');
+      if (destResult.status === 'fulfilled') {
+        const list = destResult.value.destinations || [];
+        document.getElementById('hero-stat-dest').textContent = `${list.length}`;
+        if (!list.length) {
+          grid.innerHTML = `
+            <div class="col-span-full text-center py-14 tm-surface border rounded-3xl">
+              <p class="tm-heading font-bold text-lg">No destinations yet</p>
+              <p class="mt-1 text-sm tm-muted">Admin can add destinations from the Admin Dashboard.</p>
+            </div>`;
+        } else {
+          grid.innerHTML = list.map((d) => ui.renderDestinationCard(d, { isFav: favSet.has(d.id) })).join('');
+          window.TripMateAuth.bindFavouriteButtons(grid, favSet);
+        }
+      } else {
+        grid.innerHTML = `
+          <div class="col-span-full text-center py-12 rounded-3xl border border-rose-500/30 bg-rose-500/10">
+            <p class="text-rose-500 font-bold">Unable to load destinations from Supabase.</p>
+            <p class="mt-1 text-sm tm-muted">${ui.escapeHtml(destResult.reason?.message || 'Check your .env / Supabase setup.')}</p>
+          </div>`;
+      }
+    });
+  </script>
+</body>
+</html>

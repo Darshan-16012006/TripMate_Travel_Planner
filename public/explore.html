@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Explore Destinations | TripMate – Smart Travel Planner</title>
+  <meta name="description" content="Explore, search, filter, and sort destinations dynamically loaded from Supabase on TripMate." />
+  <meta name="keywords" content="explore destinations, India travel guide, beaches, mountains, heritage, hill stations, TripMate" />
+  <meta property="og:title" content="Explore Destinations – TripMate" />
+  <meta property="og:description" content="Find your next getaway with search, category filters, and budget estimates." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/js/theme.js"></script>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="min-h-screen flex flex-col">
+  <header id="tm-navbar"></header>
+
+  <main class="flex-1">
+    <!-- Editorial Banner Header -->
+    <section class="relative overflow-hidden bg-slate-950 py-14 sm:py-16">
+      <img
+        src="https://commons.wikimedia.org/wiki/Special:FilePath/Manali_hillside_and_the_view_of_Himalayas.jpg?width=1200"
+        alt="Panoramic Himalayan mountain valley in Manali"
+        class="absolute inset-0 w-full h-full object-cover opacity-40"
+        onerror="this.style.display='none';"
+      />
+      <div class="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-sky-950/80 to-teal-950/75"></div>
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 animate-fade-up">
+        <span class="inline-block px-3 py-1 rounded-full bg-teal-500/20 border border-teal-400/30 text-teal-200 text-xs font-bold uppercase tracking-wider">Curated Destinations</span>
+        <h1 class="mt-3 font-display text-3xl sm:text-5xl font-extrabold text-white tracking-tight">Explore Destinations</h1>
+        <p class="mt-2.5 text-sm sm:text-base text-slate-200 max-w-2xl">Search by place, city, state, or attraction — every card is fetched live from our Supabase database.</p>
+      </div>
+    </section>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-7 relative z-10 pb-16">
+      <!-- Search & Filter Toolbar -->
+      <section class="tm-surface border rounded-3xl p-4 sm:p-5 shadow-xl">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+          <div class="md:col-span-6 relative">
+            <svg class="w-5 h-5 tm-muted absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+            </svg>
+            <input
+              type="text"
+              id="explore-search"
+              placeholder="Search destination, city, state, or attraction..."
+              class="tm-input w-full pl-11 pr-4 py-3 rounded-2xl border text-sm font-medium"
+            />
+          </div>
+          <div class="md:col-span-3">
+            <select id="explore-category" class="tm-input w-full px-4 py-3 rounded-2xl border text-sm font-semibold cursor-pointer">
+              <option value="all">All Categories</option>
+            </select>
+          </div>
+          <div class="md:col-span-3">
+            <select id="explore-sort" class="tm-input w-full px-4 py-3 rounded-2xl border text-sm font-semibold cursor-pointer">
+              <option value="newest">Sort: Newest Added</option>
+              <option value="budget_asc">Budget: Low to High</option>
+              <option value="budget_desc">Budget: High to Low</option>
+              <option value="name_asc">Name: A to Z</option>
+            </select>
+          </div>
+        </div>
+        <div id="category-chips" class="mt-4 flex flex-wrap gap-2"></div>
+      </section>
+
+      <!-- Results Header -->
+      <div class="mt-7 flex items-center justify-between gap-4">
+        <p id="results-count" class="text-sm font-semibold tm-muted">Loading destinations...</p>
+        <button type="button" id="clear-filters-btn" class="hidden text-sm font-bold text-sky-600 dark:text-sky-400 hover:underline cursor-pointer">
+          Clear Filters
+        </button>
+      </div>
+
+      <!-- Destinations Grid -->
+      <section id="explore-grid" class="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></section>
+    </div>
+  </main>
+
+  <footer id="tm-footer"></footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/components.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      const ui = window.TripMateUI;
+      const params = new URLSearchParams(window.location.search);
+
+      const searchInput = document.getElementById('explore-search');
+      const categorySelect = document.getElementById('explore-category');
+      const sortSelect = document.getElementById('explore-sort');
+      const chipsContainer = document.getElementById('category-chips');
+      const grid = document.getElementById('explore-grid');
+      const countEl = document.getElementById('results-count');
+      const clearBtn = document.getElementById('clear-filters-btn');
+
+      searchInput.value = params.get('search') || '';
+      let activeCategory = params.get('category') || 'all';
+      let categories = [];
+      const favSet = new Set();
+
+      function renderSkeletons() {
+        grid.innerHTML = Array.from({ length: 8 })
+          .map(
+            () => `<div class="rounded-3xl tm-surface border overflow-hidden"><div class="h-56 tm-skeleton"></div><div class="p-5 space-y-3"><div class="h-4 w-3/4 rounded tm-skeleton"></div><div class="h-10 w-full rounded tm-skeleton"></div></div></div>`
+          )
+          .join('');
+      }
+
+      function renderChips() {
+        const chipCls = (slug) =>
+          activeCategory === slug
+            ? 'px-4 py-1.5 rounded-full text-xs font-bold tm-btn-primary cursor-pointer'
+            : 'px-4 py-1.5 rounded-full text-xs font-semibold tm-btn-outline cursor-pointer';
+
+        chipsContainer.innerHTML = [
+          `<button type="button" data-cat-chip="all" class="${chipCls('all')}">All</button>`,
+          ...categories.map(
+            (c) => `<button type="button" data-cat-chip="${ui.escapeHtml(c.slug)}" class="${chipCls(c.slug)}">${ui.escapeHtml(c.name)}</button>`
+          ),
+        ].join('');
+
+        chipsContainer.querySelectorAll('[data-cat-chip]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeCategory = btn.dataset.catChip;
+            categorySelect.value = activeCategory;
+            renderChips();
+            fetchDestinations();
+          });
+        });
+      }
+
+      async function fetchDestinations() {
+        renderSkeletons();
+        const search = searchInput.value.trim();
+        const sort = sortSelect.value;
+        const query = new URLSearchParams();
+        if (search) query.set('search', search);
+        if (activeCategory && activeCategory !== 'all') query.set('category', activeCategory);
+        if (sort) query.set('sort', sort);
+
+        const hasFilters = Boolean(search) || activeCategory !== 'all';
+        clearBtn.classList.toggle('hidden', !hasFilters);
+
+        const urlQuery = new URLSearchParams();
+        if (search) urlQuery.set('search', search);
+        if (activeCategory !== 'all') urlQuery.set('category', activeCategory);
+        window.history.replaceState({}, '', urlQuery.toString() ? `/explore?${urlQuery.toString()}` : '/explore');
+
+        try {
+          const res = await ui.apiFetch(`/api/destinations?${query.toString()}`);
+          const list = res.destinations || [];
+          countEl.textContent = `Showing ${list.length} destination${list.length === 1 ? '' : 's'}`;
+
+          if (!list.length) {
+            grid.innerHTML = `
+              <div class="col-span-full text-center py-16 tm-surface border rounded-3xl">
+                <svg class="w-12 h-12 mx-auto tm-muted" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+                </svg>
+                <h3 class="mt-3 font-display text-xl font-bold tm-heading">No matching destinations found</h3>
+                <p class="mt-1 text-sm tm-muted">Try another search keyword or clear your category filter.</p>
+              </div>`;
+            return;
+          }
+
+          grid.innerHTML = list.map((d) => ui.renderDestinationCard(d, { isFav: favSet.has(d.id) })).join('');
+          window.TripMateAuth.bindFavouriteButtons(grid, favSet);
+        } catch (err) {
+          countEl.textContent = 'Error loading destinations';
+          grid.innerHTML = `
+            <div class="col-span-full text-center py-12 rounded-3xl border border-rose-500/30 bg-rose-500/10">
+              <p class="text-rose-500 font-bold">${ui.escapeHtml(err.message)}</p>
+            </div>`;
+        }
+      }
+
+      try {
+        const user = await window.TripMateAuth.loadUser();
+        if (user) {
+          const favRes = await ui.apiFetch('/api/favourites/ids');
+          (favRes.ids || []).forEach((id) => favSet.add(id));
+        }
+      } catch {
+        // guest
+      }
+
+      try {
+        const catRes = await ui.apiFetch('/api/categories');
+        categories = catRes.categories || [];
+        categorySelect.innerHTML =
+          '<option value="all">All Categories</option>' +
+          categories.map((c) => `<option value="${ui.escapeHtml(c.slug)}">${ui.escapeHtml(c.name)}</option>`).join('');
+        categorySelect.value = categories.some((c) => c.slug === activeCategory) ? activeCategory : 'all';
+        activeCategory = categorySelect.value;
+        renderChips();
+      } catch {
+        // ignore
+      }
+
+      let debounceTimer = null;
+      searchInput.addEventListener('input', () => {
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(fetchDestinations, 280);
+      });
+      categorySelect.addEventListener('change', () => {
+        activeCategory = categorySelect.value;
+        renderChips();
+        fetchDestinations();
+      });
+      sortSelect.addEventListener('change', fetchDestinations);
+      clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        activeCategory = 'all';
+        categorySelect.value = 'all';
+        sortSelect.value = 'newest';
+        renderChips();
+        fetchDestinations();
+      });
+
+      fetchDestinations();
+    });
+  </script>
+</body>
+</html>

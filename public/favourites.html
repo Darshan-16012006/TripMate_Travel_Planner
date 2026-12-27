@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Favourites | TripMate – Smart Travel Planner</title>
+  <meta name="description" content="View and manage your saved favourite travel destinations on TripMate." />
+  <meta name="keywords" content="favourite destinations, saved places, TripMate wishlist" />
+  <meta property="og:title" content="My Favourites – TripMate" />
+  <meta property="og:description" content="Your personal wishlist of dream travel destinations." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/js/theme.js"></script>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="min-h-screen flex flex-col">
+  <header id="tm-navbar"></header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 animate-fade-up">
+      <div>
+        <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-rose-500">Wishlist</span>
+        <h1 class="mt-1 font-display text-3xl sm:text-4xl font-extrabold tm-heading">My Favourites</h1>
+        <p class="mt-1 text-sm tm-muted">Your saved destinations. Click the heart icon to remove anytime.</p>
+      </div>
+      <a href="/explore" class="tm-btn-outline px-5 py-2.5 rounded-2xl text-sm font-bold text-center">
+        Explore More Destinations
+      </a>
+    </div>
+
+    <section id="favs-grid" class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+      <div class="h-72 rounded-3xl tm-skeleton"></div>
+      <div class="h-72 rounded-3xl tm-skeleton"></div>
+    </section>
+  </main>
+
+  <footer id="tm-footer"></footer>
+  <script src="/js/api.js"></script>
+  <script src="/js/components.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      const ui = window.TripMateUI;
+      const grid = document.getElementById('favs-grid');
+
+      const user = await window.TripMateAuth.loadUser();
+      if (!user) {
+        grid.innerHTML = `
+          <div class="col-span-full text-center py-16 tm-surface border rounded-3xl">
+            <h2 class="font-display text-2xl font-bold tm-heading">Please log in to view your favourites</h2>
+            <a href="/login?next=/favourites" class="mt-5 inline-block tm-btn-primary px-6 py-3 rounded-2xl font-bold text-sm">Log In</a>
+          </div>`;
+        return;
+      }
+
+      async function loadFavourites() {
+        try {
+          const res = await ui.apiFetch('/api/favourites');
+          const favs = res.favourites || [];
+          const favSet = new Set(favs.map((f) => f.destination_id));
+
+          if (!favs.length) {
+            grid.innerHTML = `
+              <div class="col-span-full text-center py-16 tm-surface border rounded-3xl">
+                <h2 class="font-display text-2xl font-bold tm-heading">No favourites saved yet</h2>
+                <p class="mt-1 text-sm tm-muted">Tap the heart icon on any destination card to save it here.</p>
+                <a href="/explore" class="mt-5 inline-block tm-btn-primary px-6 py-3 rounded-2xl font-bold text-sm">Explore Destinations</a>
+              </div>`;
+            return;
+          }
+
+          grid.innerHTML = favs.map((f) => ui.renderDestinationCard(f.destinations, { isFav: true })).join('');
+          window.TripMateAuth.bindFavouriteButtons(grid, favSet, (_, nowFav) => {
+            if (!nowFav) loadFavourites();
+          });
+        } catch (err) {
+          grid.innerHTML = `<div class="col-span-full p-6 rounded-3xl border border-rose-500/30 bg-rose-500/10 text-rose-500 font-bold">${ui.escapeHtml(err.message)}</div>`;
+        }
+      }
+
+      await loadFavourites();
+    });
+  </script>
+</body>
+</html>

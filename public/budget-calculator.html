@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Travel Budget Calculator | TripMate – Smart Travel Planner</title>
+  <meta name="description" content="Calculate accurate trip costs across transport, stay, food, activities, and shopping with TripMate." />
+  <meta name="keywords" content="travel budget calculator, trip cost estimator India, TripMate" />
+  <meta property="og:title" content="Travel Budget Calculator – TripMate" />
+  <meta property="og:description" content="Plan smarter with visual per-person and per-day budget breakdowns." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/js/theme.js"></script>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="min-h-screen flex flex-col">
+  <header id="tm-navbar"></header>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div class="animate-fade-up">
+      <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-sky-600 dark:text-sky-400">Smart Estimator</span>
+      <h1 class="mt-1 font-display text-3xl sm:text-4xl font-extrabold tm-heading">Travel Budget Calculator</h1>
+      <p class="mt-1.5 text-sm sm:text-base tm-muted">Estimate transport, accommodation, dining, activities, and buffer costs in real time.</p>
+    </div>
+
+    <div class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-7">
+      <section class="lg:col-span-7 tm-surface border rounded-3xl p-6 sm:p-8 space-y-5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="bc-dest" class="block text-sm font-bold tm-heading mb-1.5">Destination</label>
+            <select id="bc-dest" class="tm-input w-full px-4 py-3 rounded-2xl border text-sm font-medium cursor-pointer">
+              <option value="">Custom Destination</option>
+            </select>
+          </div>
+          <div>
+            <label for="bc-style" class="block text-sm font-bold tm-heading mb-1.5">Travel Style</label>
+            <select id="bc-style" class="tm-input w-full px-4 py-3 rounded-2xl border text-sm font-semibold cursor-pointer">
+              <option value="budget">Budget / Backpacker</option>
+              <option value="standard" selected>Standard / Comfort</option>
+              <option value="luxury">Luxury / Premium</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label for="bc-days" class="block text-sm font-bold tm-heading mb-1.5">Number of Days</label>
+            <input id="bc-days" type="number" min="1" max="120" value="4" class="tm-input w-full px-4 py-3 rounded-2xl border text-sm font-medium" />
+          </div>
+          <div>
+            <label for="bc-people" class="block text-sm font-bold tm-heading mb-1.5">Travelers</label>
+            <input id="bc-people" type="number" min="1" max="50" value="2" class="tm-input w-full px-4 py-3 rounded-2xl border text-sm font-medium" />
+          </div>
+        </div>
+
+        <div class="border-t tm-border pt-5">
+          <h2 class="font-display text-lg font-bold tm-heading mb-4">Cost Breakdown Inputs (INR ₹)</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="bc-transport" class="block text-xs font-bold tm-muted mb-1.5">Transport (per person, round-trip)</label>
+              <input id="bc-transport" type="number" min="0" value="4500" class="tm-input w-full px-4 py-2.5 rounded-2xl border text-sm font-medium" />
+            </div>
+            <div>
+              <label for="bc-stay" class="block text-xs font-bold tm-muted mb-1.5">Stay / Hotel (per room per night)</label>
+              <input id="bc-stay" type="number" min="0" value="3000" class="tm-input w-full px-4 py-2.5 rounded-2xl border text-sm font-medium" />
+            </div>
+            <div>
+              <label for="bc-food" class="block text-xs font-bold tm-muted mb-1.5">Food &amp; Dining (per person per day)</label>
+              <input id="bc-food" type="number" min="0" value="800" class="tm-input w-full px-4 py-2.5 rounded-2xl border text-sm font-medium" />
+            </div>
+            <div>
+              <label for="bc-activities" class="block text-xs font-bold tm-muted mb-1.5">Activities (per person)</label>
+              <input id="bc-activities" type="number" min="0" value="2500" class="tm-input w-full px-4 py-2.5 rounded-2xl border text-sm font-medium" />
+            </div>
+            <div class="sm:col-span-2">
+              <label for="bc-shopping" class="block text-xs font-bold tm-muted mb-1.5">Shopping &amp; Miscellaneous Buffer (total group)</label>
+              <input id="bc-shopping" type="number" min="0" value="3000" class="tm-input w-full px-4 py-2.5 rounded-2xl border text-sm font-medium" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="lg:col-span-5">
+        <div class="tm-surface border rounded-3xl p-6 sm:p-8 shadow-xl sticky top-24 space-y-5">
+          <div class="p-5 rounded-2xl bg-gradient-to-br from-sky-600 to-teal-600 text-white">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-sky-100">Estimated Total Budget</p>
+            <p id="res-total" class="mt-1 font-display text-4xl sm:text-5xl font-extrabold">₹0</p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div class="tm-surface-muted border rounded-2xl p-4">
+              <p class="text-xs tm-muted font-semibold">Per Person</p>
+              <p id="res-person" class="font-display text-xl font-extrabold text-teal-500">₹0</p>
+            </div>
+            <div class="tm-surface-muted border rounded-2xl p-4">
+              <p class="text-xs tm-muted font-semibold">Per Day (Group)</p>
+              <p id="res-day" class="font-display text-xl font-extrabold text-amber-500">₹0</p>
+            </div>
+          </div>
+
+          <div id="breakdown-bars" class="space-y-3 text-xs"></div>
+
+          <div class="space-y-2.5 pt-2 no-print">
+            <button type="button" id="save-as-trip-btn" class="tm-btn-primary w-full py-3.5 rounded-2xl text-sm font-extrabold cursor-pointer">
+              Plan &amp; Save This Trip &rarr;
+            </button>
+            <button type="button" onclick="window.print()" class="tm-btn-outline w-full py-3 rounded-2xl text-sm font-bold cursor-pointer">
+              Print Budget Summary
+            </button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer id="tm-footer"></footer>
+  <script src="/js/api.js"></script>
+  <script src="/js/components.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      const ui = window.TripMateUI;
+      const params = new URLSearchParams(window.location.search);
+
+      const destEl = document.getElementById('bc-dest');
+      const styleEl = document.getElementById('bc-style');
+      const daysEl = document.getElementById('bc-days');
+      const peopleEl = document.getElementById('bc-people');
+      const transportEl = document.getElementById('bc-transport');
+      const stayEl = document.getElementById('bc-stay');
+      const foodEl = document.getElementById('bc-food');
+      const activitiesEl = document.getElementById('bc-activities');
+      const shoppingEl = document.getElementById('bc-shopping');
+
+      const PRESETS = {
+        budget: { transport: 2200, stay: 1400, food: 450, activities: 1200, shopping: 1000 },
+        standard: { transport: 4500, stay: 3000, food: 800, activities: 2500, shopping: 3000 },
+        luxury: { transport: 11000, stay: 8500, food: 1800, activities: 6000, shopping: 8000 },
+      };
+
+      let destinations = [];
+      let currentTotal = 0;
+
+      function calculate() {
+        const days = Math.max(1, parseInt(daysEl.value, 10) || 1);
+        const nights = Math.max(1, days - 1);
+        const people = Math.max(1, parseInt(peopleEl.value, 10) || 1);
+        const rooms = Math.ceil(people / 2);
+
+        const transport = (Number(transportEl.value) || 0) * people;
+        const stay = (Number(stayEl.value) || 0) * rooms * nights;
+        const food = (Number(foodEl.value) || 0) * people * days;
+        const activities = (Number(activitiesEl.value) || 0) * people;
+        const shopping = Number(shoppingEl.value) || 0;
+
+        currentTotal = transport + stay + food + activities + shopping;
+        document.getElementById('res-total').textContent = ui.formatCurrency(currentTotal);
+        document.getElementById('res-person').textContent = ui.formatCurrency(currentTotal / people);
+        document.getElementById('res-day').textContent = ui.formatCurrency(currentTotal / days);
+
+        const items = [
+          { label: 'Transport', value: transport, color: 'bg-sky-500' },
+          { label: `Stay (${rooms} room${rooms > 1 ? 's' : ''} × ${nights}n)`, value: stay, color: 'bg-teal-500' },
+          { label: 'Food & Dining', value: food, color: 'bg-amber-500' },
+          { label: 'Activities', value: activities, color: 'bg-indigo-500' },
+          { label: 'Shopping & Misc', value: shopping, color: 'bg-rose-500' },
+        ];
+
+        document.getElementById('breakdown-bars').innerHTML = items
+          .map((item) => {
+            const pct = currentTotal > 0 ? Math.round((item.value / currentTotal) * 100) : 0;
+            return `
+              <div>
+                <div class="flex justify-between font-bold mb-1">
+                  <span class="tm-text-secondary">${ui.escapeHtml(item.label)}</span>
+                  <span class="tm-heading">${ui.formatCurrency(item.value)} (${pct}%)</span>
+                </div>
+                <div class="h-2.5 rounded-full tm-surface-muted overflow-hidden">
+                  <div class="h-full ${item.color} rounded-full transition-all duration-300" style="width:${pct}%"></div>
+                </div>
+              </div>`;
+          })
+          .join('');
+      }
+
+      try {
+        const res = await ui.apiFetch('/api/destinations');
+        destinations = res.destinations || [];
+        destEl.innerHTML =
+          '<option value="">Custom Destination</option>' +
+          destinations.map((d) => `<option value="${ui.escapeHtml(d.id)}">${ui.escapeHtml(d.name)} (Base ${ui.formatCurrency(d.estimated_budget)})</option>`).join('');
+        if (params.get('dest') && destinations.some((d) => d.id === params.get('dest'))) {
+          destEl.value = params.get('dest');
+          applyDestinationScaling();
+        }
+      } catch {
+        // ignore
+      }
+
+      function applyDestinationScaling() {
+        const dest = destinations.find((d) => d.id === destEl.value);
+        const preset = PRESETS[styleEl.value] || PRESETS.standard;
+        const factor = dest ? Math.max(0.65, Math.min(1.6, Number(dest.estimated_budget) / 16000)) : 1;
+        transportEl.value = Math.round((preset.transport * factor) / 100) * 100;
+        stayEl.value = Math.round((preset.stay * factor) / 100) * 100;
+        foodEl.value = Math.round((preset.food * factor) / 50) * 50;
+        activitiesEl.value = Math.round((preset.activities * factor) / 100) * 100;
+        shoppingEl.value = preset.shopping;
+        calculate();
+      }
+
+      styleEl.addEventListener('change', applyDestinationScaling);
+      destEl.addEventListener('change', applyDestinationScaling);
+      [daysEl, peopleEl, transportEl, stayEl, foodEl, activitiesEl, shoppingEl].forEach((el) =>
+        el.addEventListener('input', calculate)
+      );
+
+      document.getElementById('save-as-trip-btn').addEventListener('click', () => {
+        const q = new URLSearchParams({
+          days: daysEl.value,
+          people: peopleEl.value,
+          budget: Math.round(currentTotal),
+        });
+        if (destEl.value) q.set('dest', destEl.value);
+        window.location.href = `/plan-trip?${q.toString()}`;
+      });
+
+      calculate();
+    });
+  </script>
+</body>
+</html>

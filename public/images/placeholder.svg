@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0284c7" />
+      <stop offset="55%" stop-color="#0ea5e9" />
+      <stop offset="100%" stop-color="#0d9488" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)" />
+  <circle cx="640" cy="120" r="56" fill="#fef08a" fill-opacity="0.85" />
+  <path d="M0 370L190 220L350 330L530 185L800 390V500H0V370Z" fill="#0f172a" fill-opacity="0.22" />
+  <path d="M0 410L240 290L430 395L620 265L800 415V500H0V410Z" fill="#0f172a" fill-opacity="0.32" />
+  <text x="400" y="245" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="36" font-weight="700" fill="white" fill-opacity="0.95">TripMate</text>
+  <text x="400" y="282" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="18" fill="white" fill-opacity="0.82">Smart Travel Planner</text>
+</svg>

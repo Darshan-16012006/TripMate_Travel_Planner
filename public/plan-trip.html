@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plan My Trip | TripMate – Smart Travel Planner</title>
+  <meta name="description" content="Create and save travel plans with destination, travel dates, duration, travelers, and estimated budget on TripMate." />
+  <meta name="keywords" content="plan my trip, travel itinerary planner, save trips, TripMate" />
+  <meta property="og:title" content="Plan My Trip – TripMate" />
+  <meta property="og:description" content="Build your next adventure with instant budget estimation." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/js/theme.js"></script>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="min-h-screen flex flex-col">
+  <header id="tm-navbar"></header>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div class="animate-fade-up">
+      <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-teal-600 dark:text-teal-400">Trip Builder</span>
+      <h1 class="mt-1 font-display text-3xl sm:text-4xl font-extrabold tm-heading">Plan My Trip</h1>
+      <p class="mt-1.5 text-sm sm:text-base tm-muted">Add travel plans one by one and save them securely to Supabase.</p>
+    </div>
+
+    <div id="guest-warning" class="hidden mt-6 p-4 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <p class="text-sm font-semibold text-amber-600 dark:text-amber-300">Please log in or register to save your trip plans.</p>
+      <a href="/login?next=/plan-trip" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold text-center shrink-0">Log In Now</a>
+    </div>
+
+    <div class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-7">
+      <form id="plan-trip-form" class="lg:col-span-8 tm-surface border rounded-3xl p-6 sm:p-9 space-y-5">
+        <div>
+          <label for="pt-dest-select" class="block text-sm font-bold tm-heading mb-1.5">Choose Destination *</label>
+          <select id="pt-dest-select" class="tm-input w-full px-4 py-3 rounded-2xl border text-sm font-medium cursor-pointer">
+            <option value="">Loading destinations...</option>
+          </select>
+        </div>
+
+        <div id="custom-dest-wrapper" class="hidden">
+          <label for="pt-dest-custom" class="block text-sm font-bold tm-heading mb-1.5">Custom Destination Name *</label>
+          <input id="pt-dest-custom" type="text" placeholder="e.g., Rishikesh, Ladakh, Ooty..." class="tm-input w-full px-4 py-3 rounded-2xl border text-sm font-medium" />
+        </div>
+
+        <div>
+          <label for="pt-title" class="block text-sm font-bold tm-heading mb-1.5">Trip Title</label>
+          <input id="pt-title" type="text" placeholder="e.g., Goa Friends Getaway" class="tm-input w-full px-4 py-3 rounded-2xl border text-sm font-medium" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div>
+            <label for="pt-date" class="block text-sm font-bold tm-heading mb-1.5">Travel Date *</label>
+            <input id="pt-date" type="date" required class="tm-input w-full px-4 py-3 rounded-2xl border text-sm font-medium" />
+          </div>
+          <div>
+            <label for="pt-days" class="block text-sm font-bold tm-heading mb-1.5">Number of Days *</label>
+            <input id="pt-days" type="number" min="1" max="365" value="3" required class="tm-input w-full px-4 py-3 rounded-2xl border text-sm font-medium" />
+          </div>
+          <div>
+            <label for="pt-people" class="block text-sm font-bold tm-heading mb-1.5">Number of People *</label>
+            <input id="pt-people" type="number" min="1" max="100" value="2" required class="tm-input w-full px-4 py-3 rounded-2xl border text-sm font-medium" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="pt-budget" class="block text-sm font-bold tm-heading mb-1.5">Estimated Total Budget (₹) *</label>
+            <input id="pt-budget" type="number" min="0" step="100" required placeholder="Auto-calculated" class="tm-input w-full px-4 py-3 rounded-2xl border text-sm font-medium" />
+          </div>
+          <div>
+            <label for="pt-status" class="block text-sm font-bold tm-heading mb-1.5">Trip Status</label>
+            <select id="pt-status" class="tm-input w-full px-4 py-3 rounded-2xl border text-sm font-semibold cursor-pointer">
+              <option value="planned">Planned</option>
+              <option value="ongoing">Ongoing</option>
+              <option value="completed">Completed</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="pt-notes" class="block text-sm font-bold tm-heading mb-1.5">Notes / Itinerary Highlights</label>
+          <textarea id="pt-notes" rows="3" placeholder="Hotel ideas, places to cover, flight timings..." class="tm-input w-full px-4 py-3 rounded-2xl border text-sm font-medium"></textarea>
+        </div>
+
+        <div class="flex flex-wrap gap-3 pt-2">
+          <button type="submit" id="save-trip-btn" class="tm-btn-primary px-7 py-3.5 rounded-2xl text-sm font-extrabold cursor-pointer">
+            Save Trip Plan
+          </button>
+          <a href="/budget-calculator" class="tm-btn-outline px-5 py-3.5 rounded-2xl text-sm font-bold">
+            Open Budget Calculator
+          </a>
+        </div>
+      </form>
+
+      <aside class="lg:col-span-4">
+        <div class="tm-surface border rounded-3xl p-6 sm:p-7 sticky top-24 space-y-5 shadow-xl">
+          <h2 class="font-display text-xl font-extrabold tm-heading">Live Trip Summary</h2>
+          <div id="preview-img-box" class="hidden h-40 rounded-2xl overflow-hidden bg-slate-800">
+            <img id="preview-img" src="/images/placeholder.svg" alt="Destination preview" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='/images/placeholder.svg';" />
+          </div>
+          <dl class="space-y-3 text-sm">
+            <div class="flex justify-between gap-2"><dt class="tm-muted">Destination</dt><dd id="sum-dest" class="font-bold tm-heading text-right">—</dd></div>
+            <div class="flex justify-between gap-2"><dt class="tm-muted">Duration</dt><dd id="sum-days" class="font-bold tm-heading">3 Days</dd></div>
+            <div class="flex justify-between gap-2"><dt class="tm-muted">Travelers</dt><dd id="sum-people" class="font-bold tm-heading">2 People</dd></div>
+            <div class="flex justify-between gap-2"><dt class="tm-muted">Est. Per Person</dt><dd id="sum-per-person" class="font-bold text-teal-500">₹0</dd></div>
+          </dl>
+          <div class="p-4 rounded-2xl bg-gradient-to-br from-sky-600 to-teal-600 text-white">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-sky-100">Total Estimated Budget</p>
+            <p id="sum-total" class="mt-1 font-display text-3xl font-extrabold">₹0</p>
+          </div>
+          <p class="text-xs tm-muted">Auto-estimates scale with your selected destination, days, and travelers. Edit the budget field anytime for a custom figure.</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer id="tm-footer"></footer>
+  <script src="/js/api.js"></script>
+  <script src="/js/components.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      const ui = window.TripMateUI;
+      const params = new URLSearchParams(window.location.search);
+
+      const destSelect = document.getElementById('pt-dest-select');
+      const customWrap = document.getElementById('custom-dest-wrapper');
+      const customInput = document.getElementById('pt-dest-custom');
+      const titleInput = document.getElementById('pt-title');
+      const dateInput = document.getElementById('pt-date');
+      const daysInput = document.getElementById('pt-days');
+      const peopleInput = document.getElementById('pt-people');
+      const budgetInput = document.getElementById('pt-budget');
+      const statusInput = document.getElementById('pt-status');
+      const notesInput = document.getElementById('pt-notes');
+
+      dateInput.value = new Date(Date.now() + 7 * 86400000).toISOString().split('T')[0];
+
+      let destinations = [];
+      let manualBudget = false;
+
+      const user = await window.TripMateAuth.loadUser();
+      if (!user) document.getElementById('guest-warning').classList.remove('hidden');
+
+      const getSelectedDest = () => destinations.find((d) => d.id === destSelect.value) || null;
+
+      function updateSummary() {
+        const dest = getSelectedDest();
+        const destName = dest ? dest.name : customInput.value.trim() || 'Custom Destination';
+        const days = Math.max(1, parseInt(daysInput.value, 10) || 1);
+        const people = Math.max(1, parseInt(peopleInput.value, 10) || 1);
+        const total = Math.max(0, Number(budgetInput.value) || 0);
+
+        document.getElementById('sum-dest').textContent = destName;
+        document.getElementById('sum-days').textContent = `${days} Day${days === 1 ? '' : 's'}`;
+        document.getElementById('sum-people').textContent = `${people} ${people === 1 ? 'Person' : 'People'}`;
+        document.getElementById('sum-total').textContent = ui.formatCurrency(total);
+        document.getElementById('sum-per-person').textContent = ui.formatCurrency(total / people);
+
+        const previewBox = document.getElementById('preview-img-box');
+        const previewImg = document.getElementById('preview-img');
+        if (dest) {
+          previewBox.classList.remove('hidden');
+          previewImg.src = dest.image_url || ui.FALLBACK_IMAGE;
+          previewImg.alt = dest.name;
+        } else {
+          previewBox.classList.add('hidden');
+        }
+      }
+
+      function recalculateEstimate() {
+        const dest = getSelectedDest();
+        const days = Math.max(1, parseInt(daysInput.value, 10) || 1);
+        const people = Math.max(1, parseInt(peopleInput.value, 10) || 1);
+        if (!manualBudget) {
+          const base = dest ? Number(dest.estimated_budget) || 12000 : 12000;
+          budgetInput.value = Math.round(((base / 4) * days * people) / 100) * 100;
+        }
+        updateSummary();
+      }
+
+      try {
+        const res = await ui.apiFetch('/api/destinations');
+        destinations = res.destinations || [];
+        destSelect.innerHTML =
+          destinations
+            .map((d) => `<option value="${ui.escapeHtml(d.id)}">${ui.escapeHtml(d.name)} (${ui.escapeHtml(d.state)}) — Base ${ui.formatCurrency(d.estimated_budget)}</option>`)
+            .join('') + '<option value="custom">Other / Custom Destination</option>';
+
+        if (params.get('dest') && destinations.some((d) => d.id === params.get('dest'))) {
+          destSelect.value = params.get('dest');
+        } else if (params.get('dest_name')) {
+          destSelect.value = 'custom';
+          customWrap.classList.remove('hidden');
+          customInput.value = params.get('dest_name');
+        }
+        if (params.get('days')) daysInput.value = params.get('days');
+        if (params.get('people')) peopleInput.value = params.get('people');
+        if (params.get('budget')) {
+          budgetInput.value = params.get('budget');
+          manualBudget = true;
+        }
+        recalculateEstimate();
+      } catch {
+        destSelect.innerHTML = '<option value="custom">Enter custom destination</option>';
+        customWrap.classList.remove('hidden');
+      }
+
+      destSelect.addEventListener('change', () => {
+        customWrap.classList.toggle('hidden', destSelect.value !== 'custom');
+        manualBudget = false;
+        recalculateEstimate();
+      });
+      customInput.addEventListener('input', updateSummary);
+      daysInput.addEventListener('input', recalculateEstimate);
+      peopleInput.addEventListener('input', recalculateEstimate);
+      budgetInput.addEventListener('input', () => {
+        manualBudget = true;
+        updateSummary();
+      });
+
+      document.getElementById('plan-trip-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const activeUser = await window.TripMateAuth.loadUser();
+        if (!activeUser) {
+          ui.showToast('Please log in first to save your trip.', 'warning');
+          setTimeout(() => (window.location.href = '/login?next=/plan-trip'), 550);
+          return;
+        }
+
+        const dest = getSelectedDest();
+        const destination_name = dest ? dest.name : customInput.value.trim();
+        if (!destination_name) return ui.showToast('Please select or enter a destination name.', 'warning');
+
+        const btn = document.getElementById('save-trip-btn');
+        ui.setButtonLoading(btn, true, 'Saving Trip...');
+        try {
+          const res = await ui.apiFetch('/api/trips', {
+            method: 'POST',
+            body: {
+              destination_id: dest ? dest.id : null,
+              destination_name,
+              title: titleInput.value.trim() || `${destination_name} Trip (${daysInput.value} Days)`,
+              travel_date: dateInput.value,
+              num_days: Number(daysInput.value),
+              num_people: Number(peopleInput.value),
+              estimated_budget: Number(budgetInput.value),
+              status: statusInput.value,
+              notes: notesInput.value.trim(),
+            },
+          });
+          ui.showToast(res.message, 'success');
+          setTimeout(() => (window.location.href = '/my-trips'), 550);
+        } catch (err) {
+          ui.showToast(err.message, 'error');
+          ui.setButtonLoading(btn, false);
+        }
+      });
+    });
+  </script>
+</body>
+</html>

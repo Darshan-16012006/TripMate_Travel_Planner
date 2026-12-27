@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account | TripMate – Smart Travel Planner</title>
+  <meta name="description" content="Create a free TripMate account to save travel plans, track expenses, and bookmark favourite destinations." />
+  <meta name="keywords" content="TripMate register, sign up travel planner, create account" />
+  <meta property="og:title" content="Create Account – TripMate" />
+  <meta property="og:description" content="Join TripMate and start planning smarter trips today." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/js/theme.js"></script>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="min-h-screen flex flex-col">
+  <header id="tm-navbar"></header>
+
+  <main class="flex-1 flex items-center justify-center px-4 py-10 sm:py-14">
+    <div class="w-full max-w-5xl tm-surface border rounded-[2rem] overflow-hidden shadow-2xl grid grid-cols-1 lg:grid-cols-12 animate-fade-up">
+      <!-- Left Travel Visual Panel -->
+      <div class="hidden lg:flex lg:col-span-5 relative flex-col justify-end p-10 bg-slate-950 overflow-hidden">
+        <img
+          src="https://commons.wikimedia.org/wiki/Special:FilePath/Happy_Valley_Tea_Estate.jpg?width=1200"
+          alt="Emerald green tea hills of Darjeeling"
+          class="tm-ken-burns absolute inset-0 w-full h-full object-cover opacity-70"
+          onerror="this.style.display='none';"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-teal-950/45 to-sky-950/35"></div>
+        <div class="relative text-white space-y-3">
+          <span class="inline-block px-3 py-1 rounded-full bg-sky-500/85 text-[11px] font-extrabold uppercase tracking-wider">Free Account</span>
+          <h2 class="font-display text-3xl font-extrabold leading-tight">Plan Smarter, Travel Better</h2>
+          <p class="text-sm text-slate-200 leading-relaxed">Save unlimited trips, calculate accurate budgets, and keep your travel wishlist synced across every device.</p>
+        </div>
+      </div>
+
+      <!-- Right Form Panel -->
+      <div class="lg:col-span-7 p-7 sm:p-10 lg:p-12 flex flex-col justify-center">
+        <h1 class="font-display text-3xl font-extrabold tm-heading">Create Your Account</h1>
+        <p class="mt-1.5 text-sm tm-muted">Get started with TripMate in under a minute.</p>
+
+        <form id="register-form" class="mt-7 space-y-5">
+          <div>
+            <label for="reg-username" class="block text-sm font-bold tm-heading mb-1.5">Username *</label>
+            <input id="reg-username" type="text" required minlength="3" maxlength="30" pattern="[a-zA-Z0-9_.-]{3,30}" autocomplete="username" placeholder="e.g., Nitin26"
+              class="tm-input w-full px-4 py-3 rounded-2xl border text-sm font-medium" />
+            <p id="username-status" class="mt-1 text-[11px] tm-muted">3–30 characters (letters, numbers, _, ., -)</p>
+          </div>
+
+          <div>
+            <label for="reg-email" class="block text-sm font-bold tm-heading mb-1.5">Email Address *</label>
+            <input id="reg-email" type="email" required autocomplete="email" placeholder="you@example.com"
+              class="tm-input w-full px-4 py-3 rounded-2xl border text-sm font-medium" />
+          </div>
+
+          <div>
+            <label for="reg-password" class="block text-sm font-bold tm-heading mb-1.5">Password *</label>
+            <input id="reg-password" type="password" required minlength="6" autocomplete="new-password" placeholder="Min. 6 characters"
+              class="tm-input w-full px-4 py-3 rounded-2xl border text-sm font-medium" />
+          </div>
+
+          <button type="submit" id="register-btn" class="tm-btn-primary w-full py-3.5 mt-2 rounded-2xl text-sm font-extrabold cursor-pointer">
+            Create Free Account
+          </button>
+        </form>
+
+        <p class="mt-6 text-center text-sm tm-muted">
+          Already have an account?
+          <a href="/login" class="font-bold text-sky-600 dark:text-sky-400 hover:underline">Log in</a>
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <footer id="tm-footer"></footer>
+  <script src="/js/api.js"></script>
+  <script src="/js/components.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      const ui = window.TripMateUI;
+      const usernameInput = document.getElementById('reg-username');
+      const usernameStatus = document.getElementById('username-status');
+
+      const existing = await window.TripMateAuth.loadUser();
+      if (existing) {
+        window.location.href = existing.role === 'admin' ? '/admin' : '/dashboard';
+        return;
+      }
+
+      // Live case-insensitive username availability check against public.users
+      let checkTimer = null;
+      let lastChecked = '';
+      usernameInput.addEventListener('input', () => {
+        const raw = usernameInput.value.trim();
+        clearTimeout(checkTimer);
+
+        if (!raw) {
+          usernameStatus.className = 'mt-1 text-[11px] tm-muted';
+          usernameStatus.textContent = '3–30 characters (letters, numbers, _, ., -)';
+          return;
+        }
+        if (raw.length < 3 || !/^[a-zA-Z0-9_.-]+$/.test(raw)) {
+          usernameStatus.className = 'mt-1 text-[11px] text-amber-500 font-semibold';
+          usernameStatus.textContent = 'Use 3–30 chars: letters, numbers, _, ., or -';
+          return;
+        }
+
+        usernameStatus.className = 'mt-1 text-[11px] tm-muted';
+        usernameStatus.textContent = 'Checking username availability...';
+        lastChecked = raw.toLowerCase();
+
+        checkTimer = setTimeout(async () => {
+          try {
+            const res = await ui.apiFetch(`/api/auth/check-username?username=${encodeURIComponent(raw)}`);
+            if (lastChecked !== raw.toLowerCase()) return;
+            if (res.available) {
+              usernameStatus.className = 'mt-1 text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold';
+              usernameStatus.textContent = `✓ ${res.message}`;
+            } else {
+              usernameStatus.className = 'mt-1 text-[11px] text-rose-500 font-semibold';
+              usernameStatus.textContent = res.message;
+            }
+          } catch (err) {
+            if (lastChecked !== raw.toLowerCase()) return;
+            usernameStatus.className = 'mt-1 text-[11px] text-amber-500 font-semibold';
+            usernameStatus.textContent = err.message;
+          }
+        }, 350);
+      });
+
+      let isSubmitting = false;
+
+      document.getElementById('register-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (isSubmitting) return;
+
+        const username = usernameInput.value.trim();
+        const email = document.getElementById('reg-email').value.trim();
+        const password = document.getElementById('reg-password').value;
+
+        if (username.length < 3 || !/^[a-zA-Z0-9_.-]{3,30}$/.test(username)) {
+          return ui.showToast('Username must be 3–30 chars (letters, numbers, _, ., -).', 'warning');
+        }
+        if (!email) {
+          return ui.showToast('Please enter your email address.', 'warning');
+        }
+        if (password.length < 6) {
+          return ui.showToast('Password must be at least 6 characters.', 'warning');
+        }
+
+        const btn = document.getElementById('register-btn');
+        isSubmitting = true;
+        ui.setButtonLoading(btn, true, 'Creating account...');
+        try {
+          const res = await ui.apiFetch('/api/auth/register', {
+            method: 'POST',
+            body: {
+              username,
+              email,
+              password,
+            },
+          });
+          ui.showToast(res.message || `Welcome, ${username}!`, 'success');
+          setTimeout(() => (window.location.href = '/dashboard'), 500);
+        } catch (err) {
+          isSubmitting = false;
+          ui.showToast(err.message || 'Unable to create account. Please try again.', 'error');
+          ui.setButtonLoading(btn, false);
+        }
+      });
+    });
+  </script>
+</body>
+</html>

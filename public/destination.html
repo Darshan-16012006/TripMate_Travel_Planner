@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Destination Details | TripMate – Smart Travel Planner</title>
+  <meta name="description" content="Explore destination overview, tourist attractions, best time to visit, and estimated budget on TripMate." />
+  <meta name="keywords" content="destination details, tourist attractions, best time to visit, travel budget, TripMate" />
+  <meta property="og:title" content="Destination Details – TripMate" />
+  <meta property="og:description" content="Complete travel guide with cover photo, attractions, best seasons, and trip planning CTA." />
+  <meta property="og:type" content="article" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/js/theme.js"></script>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="min-h-screen flex flex-col">
+  <header id="tm-navbar"></header>
+
+  <main class="flex-1 pb-16">
+    <div id="detail-content">
+      <div class="h-80 sm:h-[440px] tm-skeleton"></div>
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 -mt-12">
+        <div class="tm-surface border rounded-3xl p-8 space-y-4">
+          <div class="h-8 w-1/3 rounded tm-skeleton"></div>
+          <div class="h-24 w-full rounded tm-skeleton"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Related Destinations -->
+    <section id="related-section" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16">
+      <div class="flex items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-teal-600 dark:text-teal-400">Keep Exploring</span>
+          <h2 class="mt-1 font-display text-2xl sm:text-3xl font-extrabold tm-heading">More Destinations You'll Love</h2>
+        </div>
+        <a href="/explore" class="text-sm font-bold text-sky-600 dark:text-sky-400 hover:underline">See All &rarr;</a>
+      </div>
+      <div id="related-grid" class="mt-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+    </section>
+  </main>
+
+  <footer id="tm-footer"></footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/components.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      const ui = window.TripMateUI;
+      const params = new URLSearchParams(window.location.search);
+      const pathParts = window.location.pathname.split('/').filter(Boolean);
+      const identifier =
+        params.get('slug') ||
+        params.get('id') ||
+        (pathParts[0] === 'destination' && pathParts[1] ? pathParts[1] : '');
+
+      const container = document.getElementById('detail-content');
+      if (!identifier) {
+        container.innerHTML = `
+          <div class="max-w-xl mx-auto my-20 text-center p-10 tm-surface border rounded-3xl">
+            <h1 class="font-display text-2xl font-bold tm-heading">Destination not specified</h1>
+            <a href="/explore" class="mt-5 inline-block tm-btn-primary px-6 py-2.5 rounded-xl font-bold text-sm">Browse Destinations</a>
+          </div>`;
+        return;
+      }
+
+      const favSet = new Set();
+      try {
+        const user = await window.TripMateAuth.loadUser();
+        if (user) {
+          const favRes = await ui.apiFetch('/api/favourites/ids');
+          (favRes.ids || []).forEach((id) => favSet.add(id));
+        }
+      } catch {
+        // guest
+      }
+
+      try {
+        const res = await ui.apiFetch(`/api/destinations/${encodeURIComponent(identifier)}`);
+        const d = res.destination;
+        const location = [d.city, d.state, d.country].filter(Boolean).join(', ');
+        const attractions = ui.splitAttractions(d.tourist_attractions);
+        const isFav = favSet.has(d.id);
+
+        document.title = `${d.name} Travel Guide | TripMate – Smart Travel Planner`;
+
+        container.innerHTML = `
+          <!-- Full-Bleed Cover Hero -->
+          <section class="relative h-[360px] sm:h-[470px] bg-slate-950 overflow-hidden">
+            <img
+              src="${ui.safeImgSrc(d.image_url)}"
+              alt="${ui.escapeHtml(d.name)} - ${ui.escapeHtml(location)}"
+              onerror="this.onerror=null;this.src='${ui.FALLBACK_IMAGE}';"
+              class="tm-ken-burns w-full h-full object-cover opacity-90"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/35 to-slate-950/35"></div>
+
+            <div class="absolute top-6 left-0 right-0 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3">
+              <a href="/explore" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-slate-950/45 hover:bg-slate-950/70 text-white text-xs font-bold backdrop-blur-md border border-white/20 transition">
+                &larr; Back to Explore
+              </a>
+              <button
+                type="button"
+                data-fav-btn="${ui.escapeHtml(d.id)}"
+                class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/95 shadow-lg text-xs font-bold transition hover:scale-105 cursor-pointer ${isFav ? 'text-rose-500' : 'text-slate-800'}"
+              >
+                <svg class="w-4 h-4" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                </svg>
+                <span id="fav-label">${isFav ? 'Saved' : 'Save Favourite'}</span>
+              </button>
+            </div>
+
+            <div class="absolute bottom-14 sm:bottom-16 left-0 right-0 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-white animate-fade-up">
+              <span class="inline-block px-3.5 py-1 rounded-full bg-teal-500/90 text-white text-xs font-extrabold uppercase tracking-wider shadow-sm">
+                ${ui.escapeHtml(d.categories?.name || 'Destination')}
+              </span>
+              <h1 class="mt-3 font-display text-4xl sm:text-6xl font-extrabold tracking-tight drop-shadow">${ui.escapeHtml(d.name)}</h1>
+              <p class="mt-2 text-sm sm:text-base text-slate-200 flex items-center gap-1.5">
+                <svg class="w-4 h-4 text-sky-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
+                ${ui.escapeHtml(location)}
+              </p>
+            </div>
+          </section>
+
+          <!-- Main Details Grid -->
+          <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-7">
+              <div class="lg:col-span-8 space-y-6">
+                <article class="tm-surface border rounded-3xl p-6 sm:p-9 animate-fade-up">
+                  <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-sky-600 dark:text-sky-400">Overview</span>
+                  <h2 class="mt-1 font-display text-2xl sm:text-3xl font-extrabold tm-heading">About ${ui.escapeHtml(d.name)}</h2>
+                  <p class="mt-4 tm-text-secondary text-sm sm:text-base leading-relaxed whitespace-pre-line">${ui.escapeHtml(d.description)}</p>
+                </article>
+
+                <article class="tm-surface border rounded-3xl p-6 sm:p-9">
+                  <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-teal-600 dark:text-teal-400">Must-See Places</span>
+                  <h2 class="mt-1 font-display text-2xl font-extrabold tm-heading">Top Tourist Attractions</h2>
+                  <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    ${attractions
+                      .map(
+                        (a, idx) => `
+                        <div class="tm-surface-muted border rounded-2xl p-4 flex items-center gap-3.5 hover:border-sky-400 transition">
+                          <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-600 to-teal-500 text-white text-xs font-extrabold flex items-center justify-center shrink-0">
+                            ${idx + 1}
+                          </span>
+                          <span class="text-sm font-bold tm-heading">${ui.escapeHtml(a)}</span>
+                        </div>`
+                      )
+                      .join('')}
+                  </div>
+                </article>
+              </div>
+
+              <!-- Sticky Sidebar -->
+              <aside class="lg:col-span-4">
+                <div class="tm-surface border rounded-3xl p-6 sm:p-7 space-y-5 lg:sticky lg:top-24 shadow-xl">
+                  <div class="p-4 rounded-2xl bg-gradient-to-br from-sky-600 to-teal-600 text-white">
+                    <p class="text-[11px] font-bold uppercase tracking-wider text-sky-100">Estimated Budget</p>
+                    <p class="mt-1 font-display text-4xl font-extrabold">${ui.formatCurrency(d.estimated_budget)}</p>
+                    <p class="mt-0.5 text-xs text-sky-100">Typical base estimate per traveler</p>
+                  </div>
+
+                  <div class="space-y-4 text-sm">
+                    <div class="flex items-start gap-3">
+                      <div class="w-9 h-9 rounded-xl bg-amber-500/15 text-amber-500 flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                      </div>
+                      <div>
+                        <p class="text-xs font-bold uppercase tracking-wider tm-muted">Best Time to Visit</p>
+                        <p class="font-bold tm-heading">${ui.escapeHtml(d.best_time_to_visit)}</p>
+                      </div>
+                    </div>
+
+                    <div class="flex items-start gap-3">
+                      <div class="w-9 h-9 rounded-xl bg-sky-500/15 text-sky-500 flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                      </div>
+                      <div>
+                        <p class="text-xs font-bold uppercase tracking-wider tm-muted">Location</p>
+                        <p class="font-bold tm-heading">${ui.escapeHtml(location)}</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="pt-2 space-y-2.5">
+                    <a href="/plan-trip?dest=${encodeURIComponent(d.id)}" class="tm-btn-primary block w-full text-center px-5 py-3.5 rounded-2xl text-sm font-extrabold">
+                      Plan Your Trip &rarr;
+                    </a>
+                    <a href="/budget-calculator?dest=${encodeURIComponent(d.id)}" class="tm-btn-outline block w-full text-center px-5 py-3 rounded-2xl text-sm font-bold">
+                      Estimate Custom Budget
+                    </a>
+                  </div>
+                </div>
+              </aside>
+            </div>
+          </section>
+        `;
+
+        window.TripMateAuth.bindFavouriteButtons(container, favSet, (_, nowFav) => {
+          const lbl = document.getElementById('fav-label');
+          if (lbl) lbl.textContent = nowFav ? 'Saved' : 'Save Favourite';
+        });
+
+        // Load related destinations dynamically from Supabase
+        try {
+          const relRes = await ui.apiFetch('/api/destinations?limit=6');
+          const others = (relRes.destinations || []).filter((x) => x.id !== d.id).slice(0, 4);
+          if (others.length) {
+            document.getElementById('related-section').classList.remove('hidden');
+            const relGrid = document.getElementById('related-grid');
+            relGrid.innerHTML = others.map((o) => ui.renderDestinationCard(o, { isFav: favSet.has(o.id) })).join('');
+            window.TripMateAuth.bindFavouriteButtons(relGrid, favSet);
+          }
+        } catch {
+          // ignore
+        }
+      } catch (err) {
+        container.innerHTML = `
+          <div class="max-w-xl mx-auto my-20 text-center p-10 tm-surface border rounded-3xl">
+            <h1 class="font-display text-2xl font-bold tm-heading">Destination not found</h1>
+            <p class="mt-2 text-sm tm-muted">${ui.escapeHtml(err.message)}</p>
+            <a href="/explore" class="mt-5 inline-block tm-btn-primary px-6 py-2.5 rounded-xl text-sm font-bold">Back to Explore</a>
+          </div>`;
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard | TripMate – Smart Travel Planner</title>
+  <meta name="description" content="TripMate Admin Portal to manage destinations, images, categories, users, trips, and contact messages." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/js/theme.js"></script>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="min-h-screen flex flex-col">
+  <header id="tm-navbar"></header>
+
+  <main id="admin-root" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <!-- Loading / Access Gate -->
+    <div id="admin-loading" class="py-24 text-center">
+      <div class="w-11 h-11 border-4 border-sky-500 border-t-transparent rounded-full animate-spin mx-auto"></div>
+      <p class="mt-4 text-sm font-semibold tm-muted">Verifying admin privileges...</p>
+    </div>
+
+    <div id="admin-app" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- Executive Sidebar -->
+      <aside class="lg:col-span-3">
+        <div class="tm-surface border rounded-3xl p-4 lg:sticky lg:top-24 shadow-lg">
+          <div class="px-3 pb-4 mb-3 border-b tm-border">
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-600 dark:text-amber-300 text-[10px] font-extrabold uppercase tracking-widest">Admin Portal</span>
+            <h1 class="mt-2 font-display text-xl font-extrabold tm-heading">TripMate Control</h1>
+            <p id="admin-email-label" class="text-xs tm-muted truncate mt-0.5"></p>
+          </div>
+          <nav class="flex lg:flex-col gap-1.5 overflow-x-auto pb-1 lg:pb-0">
+            <button type="button" data-admin-tab="overview" class="admin-tab-btn active whitespace-nowrap text-left px-3.5 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2.5 transition cursor-pointer">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+              <span>Overview &amp; Stats</span>
+            </button>
+            <button type="button" data-admin-tab="destinations" class="admin-tab-btn whitespace-nowrap text-left px-3.5 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2.5 transition cursor-pointer">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              <span>Manage Destinations</span>
+            </button>
+            <button type="button" data-admin-tab="categories" class="admin-tab-btn whitespace-nowrap text-left px-3.5 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2.5 transition cursor-pointer">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/></svg>
+              <span>Categories</span>
+            </button>
+            <button type="button" data-admin-tab="users" class="admin-tab-btn whitespace-nowrap text-left px-3.5 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2.5 transition cursor-pointer">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+              <span>Manage Users</span>
+            </button>
+            <button type="button" data-admin-tab="trips" class="admin-tab-btn whitespace-nowrap text-left px-3.5 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2.5 transition cursor-pointer">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4"/></svg>
+              <span>Manage Trips</span>
+            </button>
+            <button type="button" data-admin-tab="messages" class="admin-tab-btn whitespace-nowrap text-left px-3.5 py-2.5 rounded-xl text-sm font-bold flex items-center justify-between gap-2 transition cursor-pointer">
+              <span class="flex items-center gap-2.5">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                <span>Contact Messages</span>
+              </span>
+              <span id="nav-unread-badge" class="hidden px-2 py-0.5 text-[10px] rounded-full bg-rose-500 text-white font-extrabold">0</span>
+            </button>
+          </nav>
+        </div>
+      </aside>
+
+      <!-- Main Panel -->
+      <section class="lg:col-span-9 space-y-6">
+        <!-- Tab 1: Overview & Stats -->
+        <div id="tab-overview" class="admin-panel space-y-6 animate-fade-up">
+          <div class="rounded-3xl bg-gradient-to-br from-sky-700 via-sky-600 to-teal-600 p-6 sm:p-8 text-white shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-widest text-teal-200">Executive Overview</span>
+              <h2 class="mt-1 font-display text-2xl sm:text-3xl font-extrabold">Dashboard Statistics</h2>
+              <p class="mt-1 text-sm text-sky-100">Monitor destinations, users, trips, and messages live from Supabase.</p>
+            </div>
+            <button type="button" id="quick-add-dest-btn" class="tm-white-pill px-5 py-3 rounded-2xl font-extrabold text-sm hover:opacity-95 shadow-lg transition whitespace-nowrap cursor-pointer">
+              + Add Destination
+            </button>
+          </div>
+          <div id="admin-stats-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        </div>
+
+        <!-- Tab 2: Destinations CRUD -->
+        <div id="tab-destinations" class="admin-panel hidden space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 class="font-display text-2xl sm:text-3xl font-extrabold tm-heading">Manage Destinations</h2>
+              <p class="text-sm tm-muted">Add, edit, delete destinations, and upload or replace images in Supabase Storage.</p>
+            </div>
+            <button type="button" id="open-add-dest-btn" class="tm-btn-primary px-5 py-3 rounded-2xl text-sm font-extrabold whitespace-nowrap cursor-pointer">
+              + Add Destination
+            </button>
+          </div>
+
+          <div class="tm-surface border rounded-3xl overflow-hidden shadow-sm">
+            <div class="overflow-x-auto">
+              <table class="w-full text-sm text-left">
+                <thead class="tm-table-head text-xs uppercase font-bold border-b">
+                  <tr>
+                    <th class="px-5 py-4">Destination</th>
+                    <th class="px-4 py-4">Location</th>
+                    <th class="px-4 py-4">Category</th>
+                    <th class="px-4 py-4">Est. Budget</th>
+                    <th class="px-4 py-4">Best Time</th>
+                    <th class="px-5 py-4 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-destinations-tbody" class="divide-y tm-border"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Categories CRUD -->
+        <div id="tab-categories" class="admin-panel hidden space-y-6">
+          <div>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold tm-heading">Manage Categories</h2>
+            <p class="text-sm tm-muted">Organize destinations into clean travel categories.</p>
+          </div>
+
+          <form id="category-form" class="tm-surface border rounded-3xl p-6 space-y-4">
+            <input type="hidden" id="cat-id" />
+            <div class="flex items-center justify-between">
+              <h3 id="cat-form-title" class="font-display text-lg font-bold tm-heading">Add New Category</h3>
+              <button type="button" id="cat-cancel-edit" class="hidden text-xs font-bold text-rose-500 hover:underline cursor-pointer">Cancel Edit</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <input id="cat-name" type="text" required minlength="2" placeholder="Category Name (e.g., Wildlife)" class="tm-input px-4 py-2.5 rounded-2xl border text-sm font-medium" />
+              <input id="cat-desc" type="text" placeholder="Short description (optional)" class="tm-input sm:col-span-2 px-4 py-2.5 rounded-2xl border text-sm font-medium" />
+            </div>
+            <button type="submit" id="cat-save-btn" class="tm-btn-primary px-6 py-2.5 rounded-2xl text-sm font-bold cursor-pointer">Save Category</button>
+          </form>
+
+          <div class="tm-surface border rounded-3xl overflow-hidden shadow-sm">
+            <div class="overflow-x-auto">
+              <table class="w-full text-sm text-left">
+                <thead class="tm-table-head text-xs uppercase font-bold border-b">
+                  <tr>
+                    <th class="px-5 py-4">Name</th>
+                    <th class="px-4 py-4">Slug</th>
+                    <th class="px-4 py-4">Description</th>
+                    <th class="px-5 py-4 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-categories-tbody" class="divide-y tm-border"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 4: Registered Users -->
+        <div id="tab-users" class="admin-panel hidden space-y-6">
+          <div>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold tm-heading">Manage Users</h2>
+            <p class="text-sm tm-muted">All registered travelers and administrator accounts.</p>
+          </div>
+          <div class="tm-surface border rounded-3xl overflow-hidden shadow-sm">
+            <div class="overflow-x-auto">
+              <table class="w-full text-sm text-left">
+                <thead class="tm-table-head text-xs uppercase font-bold border-b">
+                  <tr>
+                    <th class="px-5 py-4">Name</th>
+                    <th class="px-4 py-4">Email</th>
+                    <th class="px-4 py-4">Contact</th>
+                    <th class="px-4 py-4">Role</th>
+                    <th class="px-5 py-4">Joined</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-users-tbody" class="divide-y tm-border"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 5: All Users' Trips -->
+        <div id="tab-trips" class="admin-panel hidden space-y-6">
+          <div>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold tm-heading">Manage Trips</h2>
+            <p class="text-sm tm-muted">All trips created by travelers across TripMate.</p>
+          </div>
+          <div class="tm-surface border rounded-3xl overflow-hidden shadow-sm">
+            <div class="overflow-x-auto">
+              <table class="w-full text-sm text-left">
+                <thead class="tm-table-head text-xs uppercase font-bold border-b">
+                  <tr>
+                    <th class="px-5 py-4">Trip</th>
+                    <th class="px-4 py-4">Traveler</th>
+                    <th class="px-4 py-4">Date</th>
+                    <th class="px-4 py-4">Days / People</th>
+                    <th class="px-4 py-4">Budget</th>
+                    <th class="px-5 py-4">Status</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-trips-tbody" class="divide-y tm-border"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 6: Contact Messages -->
+        <div id="tab-messages" class="admin-panel hidden space-y-6">
+          <div>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold tm-heading">Contact Messages</h2>
+            <p class="text-sm tm-muted">Inquiries and feedback sent via the Contact Us page.</p>
+          </div>
+          <div id="admin-messages-list" class="space-y-4"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Add / Edit Destination Modal -->
+  <div id="dest-modal" class="hidden fixed inset-0 z-[105] bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="tm-modal-card tm-surface border rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-4 border-b tm-border">
+        <div>
+          <span class="text-[10px] font-extrabold uppercase tracking-widest text-teal-500">Destination Studio</span>
+          <h2 id="dest-modal-title" class="font-display text-2xl font-extrabold tm-heading">Add New Destination</h2>
+        </div>
+        <button type="button" id="close-dest-modal" class="w-9 h-9 rounded-xl tm-muted hover:bg-slate-500/15 cursor-pointer">✕</button>
+      </div>
+
+      <form id="dest-form" class="mt-5 space-y-4">
+        <input type="hidden" id="df-id" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-bold tm-heading mb-1">Destination Name *</label>
+            <input id="df-name" type="text" required minlength="2" placeholder="e.g., Rishikesh" class="tm-input w-full px-4 py-2.5 rounded-2xl border text-sm font-medium" />
+          </div>
+          <div>
+            <label class="block text-sm font-bold tm-heading mb-1">Category *</label>
+            <select id="df-category" required class="tm-input w-full px-4 py-2.5 rounded-2xl border text-sm font-semibold cursor-pointer"></select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div>
+            <label class="block text-sm font-bold tm-heading mb-1">Country *</label>
+            <input id="df-country" type="text" required value="India" class="tm-input w-full px-4 py-2.5 rounded-2xl border text-sm font-medium" />
+          </div>
+          <div>
+            <label class="block text-sm font-bold tm-heading mb-1">State *</label>
+            <input id="df-state" type="text" required placeholder="e.g., Uttarakhand" class="tm-input w-full px-4 py-2.5 rounded-2xl border text-sm font-medium" />
+          </div>
+          <div>
+            <label class="block text-sm font-bold tm-heading mb-1">City *</label>
+            <input id="df-city" type="text" required placeholder="e.g., Rishikesh" class="tm-input w-full px-4 py-2.5 rounded-2xl border text-sm font-medium" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-bold tm-heading mb-1">Best Time to Visit *</label>
+            <input id="df-best-time" type="text" required placeholder="e.g., September to November" class="tm-input w-full px-4 py-2.5 rounded-2xl border text-sm font-medium" />
+          </div>
+          <div>
+            <label class="block text-sm font-bold tm-heading mb-1">Estimated Budget (₹) *</label>
+            <input id="df-budget" type="number" min="0" step="100" required placeholder="e.g., 12000" class="tm-input w-full px-4 py-2.5 rounded-2xl border text-sm font-medium" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-sm font-bold tm-heading mb-1">Tourist Attractions (comma-separated) *</label>
+          <input id="df-attractions" type="text" required placeholder="e.g., Laxman Jhula, Triveni Ghat, River Rafting" class="tm-input w-full px-4 py-2.5 rounded-2xl border text-sm font-medium" />
+        </div>
+
+        <div>
+          <label class="block text-sm font-bold tm-heading mb-1">Description *</label>
+          <textarea id="df-description" rows="3" required minlength="10" placeholder="Describe what makes this destination unforgettable..." class="tm-input w-full px-4 py-2.5 rounded-2xl border text-sm font-medium"></textarea>
+        </div>
+
+        <!-- Upload / Update Image -->
+        <div class="tm-surface-muted border border-dashed rounded-2xl p-4 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+            <img id="df-img-preview" src="/images/placeholder.svg" alt="Destination preview" class="w-36 h-24 rounded-2xl object-cover border tm-border shrink-0" />
+            <div class="flex-1 space-y-1.5">
+              <label for="df-image-file" class="block text-sm font-extrabold tm-heading">Upload / Update Image (Supabase Storage)</label>
+              <input id="df-image-file" type="file" accept="image/jpeg,image/png,image/webp" class="block w-full text-xs tm-muted file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-sky-600 file:text-white hover:file:bg-sky-700 cursor-pointer" />
+              <p class="text-[11px] tm-muted">JPG, PNG, or WEBP up to 4 MB. Saved directly to your <code>destination-images</code> bucket.</p>
+            </div>
+          </div>
+          <div>
+            <label for="df-image-url" class="block text-xs font-bold tm-muted mb-1">Or Image URL (optional fallback)</label>
+            <input id="df-image-url" type="url" placeholder="https://..." class="tm-input w-full px-3.5 py-2 rounded-xl border text-xs" />
+          </div>
+        </div>
+
+        <div class="flex justify-end gap-3 pt-2">
+          <button type="button" id="cancel-dest-modal" class="tm-btn-outline px-5 py-2.5 rounded-2xl text-sm font-bold cursor-pointer">Cancel</button>
+          <button type="submit" id="df-save-btn" class="tm-btn-primary px-6 py-2.5 rounded-2xl text-sm font-extrabold cursor-pointer">Add Destination</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer id="tm-footer"></footer>
+  <script src="/js/api.js"></script>
+  <script src="/js/components.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

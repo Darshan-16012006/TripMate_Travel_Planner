@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Trips &amp; Expenses | TripMate – Smart Travel Planner</title>
+  <meta name="description" content="Manage all your saved trips, edit itineraries, and track real travel expenses against budget on TripMate." />
+  <meta name="keywords" content="my trips, expense tracker, travel itinerary management, TripMate" />
+  <meta property="og:title" content="My Trips – TripMate" />
+  <meta property="og:description" content="Organize saved trips and log travel expenses." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/js/theme.js"></script>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="min-h-screen flex flex-col">
+  <header id="tm-navbar"></header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 animate-fade-up">
+      <div>
+        <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-teal-600 dark:text-teal-400">Trip Manager</span>
+        <h1 class="mt-1 font-display text-3xl sm:text-4xl font-extrabold tm-heading">My Trips</h1>
+        <p class="mt-1 text-sm tm-muted">Edit existing plans, delete trips, and track every expense live.</p>
+      </div>
+      <a href="/plan-trip" class="tm-btn-primary inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl text-sm font-extrabold">
+        + Add New Trip
+      </a>
+    </div>
+
+    <div id="trips-container" class="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="h-60 rounded-3xl tm-skeleton"></div>
+      <div class="h-60 rounded-3xl tm-skeleton"></div>
+    </div>
+  </main>
+
+  <!-- Edit Trip Modal -->
+  <div id="edit-trip-modal" class="hidden fixed inset-0 z-[100] bg-slate-950/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="tm-modal-card tm-surface border rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-3 border-b tm-border">
+        <h2 class="font-display text-xl font-extrabold tm-heading">Edit Trip</h2>
+        <button type="button" data-close-modal="edit-trip-modal" class="w-8 h-8 rounded-lg tm-muted hover:bg-slate-500/15 cursor-pointer">✕</button>
+      </div>
+      <form id="edit-trip-form" class="mt-5 space-y-4">
+        <input type="hidden" id="et-id" />
+        <div>
+          <label class="block text-sm font-bold tm-heading mb-1">Trip Title *</label>
+          <input id="et-title" type="text" required class="tm-input w-full px-4 py-2.5 rounded-2xl border text-sm" />
+        </div>
+        <div>
+          <label class="block text-sm font-bold tm-heading mb-1">Destination Name *</label>
+          <input id="et-dest" type="text" required class="tm-input w-full px-4 py-2.5 rounded-2xl border text-sm" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-sm font-bold tm-heading mb-1">Travel Date *</label>
+            <input id="et-date" type="date" required class="tm-input w-full px-4 py-2.5 rounded-2xl border text-sm" />
+          </div>
+          <div>
+            <label class="block text-sm font-bold tm-heading mb-1">Status</label>
+            <select id="et-status" class="tm-input w-full px-4 py-2.5 rounded-2xl border text-sm">
+              <option value="planned">Planned</option>
+              <option value="ongoing">Ongoing</option>
+              <option value="completed">Completed</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-3">
+          <div>
+            <label class="block text-sm font-bold tm-heading mb-1">Days *</label>
+            <input id="et-days" type="number" min="1" required class="tm-input w-full px-3.5 py-2.5 rounded-2xl border text-sm" />
+          </div>
+          <div>
+            <label class="block text-sm font-bold tm-heading mb-1">People *</label>
+            <input id="et-people" type="number" min="1" required class="tm-input w-full px-3.5 py-2.5 rounded-2xl border text-sm" />
+          </div>
+          <div>
+            <label class="block text-sm font-bold tm-heading mb-1">Budget (₹) *</label>
+            <input id="et-budget" type="number" min="0" required class="tm-input w-full px-3.5 py-2.5 rounded-2xl border text-sm" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-sm font-bold tm-heading mb-1">Notes</label>
+          <textarea id="et-notes" rows="2" class="tm-input w-full px-4 py-2.5 rounded-2xl border text-sm"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close-modal="edit-trip-modal" class="tm-btn-outline px-4 py-2.5 rounded-xl text-sm font-semibold cursor-pointer">Cancel</button>
+          <button type="submit" id="et-save-btn" class="tm-btn-primary px-5 py-2.5 rounded-xl text-sm font-bold cursor-pointer">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Expenses Modal -->
+  <div id="expenses-modal" class="hidden fixed inset-0 z-[100] bg-slate-950/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="tm-modal-card tm-surface border rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-4 pb-3 border-b tm-border">
+        <div>
+          <h2 id="exp-modal-title" class="font-display text-xl font-extrabold tm-heading">Trip Expenses</h2>
+          <p id="exp-modal-sub" class="text-xs tm-muted mt-0.5"></p>
+        </div>
+        <button type="button" data-close-modal="expenses-modal" class="w-8 h-8 rounded-lg tm-muted hover:bg-slate-500/15 cursor-pointer">✕</button>
+      </div>
+
+      <div class="mt-5 grid grid-cols-3 gap-3 text-center">
+        <div class="tm-surface-muted border rounded-2xl p-3">
+          <p class="text-[10px] uppercase font-bold tm-muted">Budget</p>
+          <p id="exp-budget" class="font-display font-extrabold text-base text-sky-500">₹0</p>
+        </div>
+        <div class="tm-surface-muted border rounded-2xl p-3">
+          <p class="text-[10px] uppercase font-bold tm-muted">Spent</p>
+          <p id="exp-spent" class="font-display font-extrabold text-base text-amber-500">₹0</p>
+        </div>
+        <div class="tm-surface-muted border rounded-2xl p-3">
+          <p class="text-[10px] uppercase font-bold tm-muted">Remaining</p>
+          <p id="exp-remaining" class="font-display font-extrabold text-base text-emerald-500">₹0</p>
+        </div>
+      </div>
+
+      <form id="add-expense-form" class="mt-5 p-4 rounded-2xl tm-surface-muted border space-y-3">
+        <input type="hidden" id="ex-trip-id" />
+        <p class="text-sm font-bold tm-heading">Add New Expense</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <input id="ex-title" type="text" required placeholder="Title (e.g., Flight ticket)" class="tm-input px-3.5 py-2.5 rounded-xl border text-sm" />
+          <select id="ex-category" class="tm-input px-3.5 py-2.5 rounded-xl border text-sm">
+            <option value="transport">Transport</option>
+            <option value="accommodation">Accommodation</option>
+            <option value="food">Food &amp; Dining</option>
+            <option value="activities">Activities</option>
+            <option value="shopping">Shopping</option>
+            <option value="other">Other</option>
+          </select>
+          <input id="ex-amount" type="number" min="1" step="0.01" required placeholder="Amount (₹)" class="tm-input px-3.5 py-2.5 rounded-xl border text-sm" />
+          <input id="ex-date" type="date" class="tm-input px-3.5 py-2.5 rounded-xl border text-sm" />
+        </div>
+        <button type="submit" id="ex-add-btn" class="tm-btn-primary px-5 py-2.5 rounded-xl text-xs font-extrabold cursor-pointer">+ Add Expense</button>
+      </form>
+
+      <div id="expenses-list" class="mt-5 space-y-2.5"></div>
+    </div>
+  </div>
+
+  <footer id="tm-footer"></footer>
+  <script src="/js/api.js"></script>
+  <script src="/js/components.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      const ui = window.TripMateUI;
+      const container = document.getElementById('trips-container');
+      let trips = [];
+      let activeExpenseTrip = null;
+
+      const user = await window.TripMateAuth.loadUser();
+      if (!user) {
+        container.innerHTML = `
+          <div class="col-span-full text-center py-16 tm-surface border rounded-3xl">
+            <h2 class="font-display text-2xl font-bold tm-heading">Please log in to view your trips</h2>
+            <p class="mt-1 text-sm tm-muted">Your saved plans and expenses are private to your account.</p>
+            <a href="/login?next=/my-trips" class="mt-5 inline-block tm-btn-primary px-6 py-3 rounded-2xl font-bold text-sm">Log In</a>
+          </div>`;
+        return;
+      }
+
+      document.querySelectorAll('[data-close-modal]').forEach((btn) =>
+        btn.addEventListener('click', () => document.getElementById(btn.dataset.closeModal).classList.add('hidden'))
+      );
+
+      async function loadTrips() {
+        try {
+          const res = await ui.apiFetch('/api/trips');
+          trips = res.trips || [];
+          renderTrips();
+        } catch (err) {
+          container.innerHTML = `<div class="col-span-full p-6 rounded-3xl border border-rose-500/30 bg-rose-500/10 text-rose-500 font-bold">${ui.escapeHtml(err.message)}</div>`;
+        }
+      }
+
+      function renderTrips() {
+        if (!trips.length) {
+          container.innerHTML = `
+            <div class="col-span-full text-center py-16 tm-surface border rounded-3xl">
+              <h2 class="font-display text-2xl font-bold tm-heading">No trips planned yet</h2>
+              <p class="mt-1 text-sm tm-muted">Create your first trip and start tracking expenses effortlessly.</p>
+              <a href="/plan-trip" class="mt-5 inline-block tm-btn-primary px-6 py-3 rounded-2xl font-bold text-sm">+ Plan Your First Trip</a>
+            </div>`;
+          return;
+        }
+
+        container.innerHTML = trips
+          .map((t) => {
+            const budget = Number(t.estimated_budget) || 0;
+            const spent = Number(t.total_spent) || 0;
+            const pct = budget > 0 ? Math.min(100, Math.round((spent / budget) * 100)) : 0;
+            const overBudget = spent > budget && budget > 0;
+
+            return `
+              <article class="tm-card rounded-3xl p-6 flex flex-col gap-4">
+                <div class="flex items-start justify-between gap-3">
+                  <div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                      <h2 class="font-display text-xl font-extrabold tm-heading">${ui.escapeHtml(t.title)}</h2>
+                      ${ui.statusBadge(t.status)}
+                    </div>
+                    <p class="mt-1 text-sm font-bold text-sky-500">${ui.escapeHtml(t.destination_name)}</p>
+                  </div>
+                  <div class="text-right shrink-0">
+                    <p class="text-[11px] font-bold uppercase tm-muted">Budget</p>
+                    <p class="font-display text-xl font-extrabold tm-heading">${ui.formatCurrency(budget)}</p>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2 text-xs tm-surface-muted border p-3.5 rounded-2xl">
+                  <div><span class="block tm-muted">Date</span><strong class="tm-heading">${ui.formatDate(t.travel_date)}</strong></div>
+                  <div><span class="block tm-muted">Duration</span><strong class="tm-heading">${t.num_days} Day${t.num_days > 1 ? 's' : ''}</strong></div>
+                  <div><span class="block tm-muted">Travelers</span><strong class="tm-heading">${t.num_people} ${t.num_people > 1 ? 'People' : 'Person'}</strong></div>
+                </div>
+
+                <div>
+                  <div class="flex justify-between text-xs font-bold mb-1.5">
+                    <span class="${overBudget ? 'text-rose-500' : 'tm-text-secondary'}">Spent: ${ui.formatCurrency(spent)} (${t.expense_count || 0})</span>
+                    <span class="${overBudget ? 'text-rose-500' : 'text-teal-500'}">${overBudget ? 'Over budget!' : `${pct}% used`}</span>
+                  </div>
+                  <div class="h-2.5 rounded-full tm-surface-muted overflow-hidden">
+                    <div class="h-full rounded-full transition-all ${overBudget ? 'bg-rose-500' : 'bg-gradient-to-r from-sky-500 to-teal-500'}" style="width:${pct}%"></div>
+                  </div>
+                </div>
+
+                ${t.notes ? `<p class="text-xs tm-muted line-clamp-2">${ui.escapeHtml(t.notes)}</p>` : ''}
+
+                <div class="mt-auto pt-4 border-t tm-border flex flex-wrap items-center gap-2">
+                  <button type="button" data-manage-exp="${t.id}" class="tm-btn-primary flex-1 sm:flex-none px-4 py-2 rounded-xl text-xs font-bold cursor-pointer">
+                    Expenses (${t.expense_count || 0})
+                  </button>
+                  <button type="button" data-edit-trip="${t.id}" class="tm-btn-outline px-4 py-2 rounded-xl text-xs font-bold cursor-pointer">
+                    Edit
+                  </button>
+                  <button type="button" data-delete-trip="${t.id}" class="px-4 py-2 rounded-xl border border-rose-500/35 text-rose-500 hover:bg-rose-500/10 text-xs font-bold transition cursor-pointer">
+                    Delete
+                  </button>
+                </div>
+              </article>`;
+          })
+          .join('');
+
+        container.querySelectorAll('[data-edit-trip]').forEach((b) => b.addEventListener('click', () => openEditModal(b.dataset.editTrip)));
+        container.querySelectorAll('[data-delete-trip]').forEach((b) => b.addEventListener('click', () => handleDeleteTrip(b.dataset.deleteTrip)));
+        container.querySelectorAll('[data-manage-exp]').forEach((b) => b.addEventListener('click', () => openExpensesModal(b.dataset.manageExp)));
+      }
+
+      function openEditModal(tripId) {
+        const t = trips.find((x) => x.id === tripId);
+        if (!t) return;
+        document.getElementById('et-id').value = t.id;
+        document.getElementById('et-title').value = t.title;
+        document.getElementById('et-dest').value = t.destination_name;
+        document.getElementById('et-date').value = t.travel_date;
+        document.getElementById('et-status').value = t.status;
+        document.getElementById('et-days').value = t.num_days;
+        document.getElementById('et-people').value = t.num_people;
+        document.getElementById('et-budget').value = t.estimated_budget;
+        document.getElementById('et-notes').value = t.notes || '';
+        document.getElementById('edit-trip-modal').classList.remove('hidden');
+      }
+
+      document.getElementById('edit-trip-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const id = document.getElementById('et-id').value;
+        const btn = document.getElementById('et-save-btn');
+        ui.setButtonLoading(btn, true, 'Saving...');
+        try {
+          const res = await ui.apiFetch(`/api/trips/${id}`, {
+            method: 'PUT',
+            body: {
+              title: document.getElementById('et-title').value.trim(),
+              destination_name: document.getElementById('et-dest').value.trim(),
+              travel_date: document.getElementById('et-date').value,
+              status: document.getElementById('et-status').value,
+              num_days: Number(document.getElementById('et-days').value),
+              num_people: Number(document.getElementById('et-people').value),
+              estimated_budget: Number(document.getElementById('et-budget').value),
+              notes: document.getElementById('et-notes').value.trim(),
+            },
+          });
+          ui.showToast(res.message, 'success');
+          document.getElementById('edit-trip-modal').classList.add('hidden');
+          await loadTrips();
+        } catch (err) {
+          ui.showToast(err.message, 'error');
+        } finally {
+          ui.setButtonLoading(btn, false);
+        }
+      });
+
+      async function handleDeleteTrip(tripId) {
+        const t = trips.find((x) => x.id === tripId);
+        const ok = await ui.confirmDialog({
+          title: 'Delete Trip?',
+          message: `Delete "${t?.title || 'this trip'}" and all linked expenses permanently?`,
+          confirmText: 'Yes, Delete',
+        });
+        if (!ok) return;
+        try {
+          const res = await ui.apiFetch(`/api/trips/${tripId}`, { method: 'DELETE' });
+          ui.showToast(res.message, 'success');
+          await loadTrips();
+        } catch (err) {
+          ui.showToast(err.message, 'error');
+        }
+      }
+
+      async function openExpensesModal(tripId) {
+        activeExpenseTrip = trips.find((x) => x.id === tripId);
+        if (!activeExpenseTrip) return;
+        document.getElementById('ex-trip-id').value = tripId;
+        document.getElementById('ex-date').value = new Date().toISOString().split('T')[0];
+        document.getElementById('exp-modal-title').textContent = `${activeExpenseTrip.title} – Expenses`;
+        document.getElementById('exp-modal-sub').textContent = activeExpenseTrip.destination_name;
+        document.getElementById('expenses-modal').classList.remove('hidden');
+        await refreshExpenses(tripId);
+      }
+
+      async function refreshExpenses(tripId) {
+        const listEl = document.getElementById('expenses-list');
+        listEl.innerHTML = '<div class="h-14 rounded-2xl tm-skeleton"></div>';
+        try {
+          const res = await ui.apiFetch(`/api/expenses?trip_id=${encodeURIComponent(tripId)}`);
+          const expenses = res.expenses || [];
+          const budget = Number(activeExpenseTrip?.estimated_budget) || 0;
+          const spent = expenses.reduce((sum, e) => sum + Number(e.amount || 0), 0);
+          const rem = budget - spent;
+
+          document.getElementById('exp-budget').textContent = ui.formatCurrency(budget);
+          document.getElementById('exp-spent').textContent = ui.formatCurrency(spent);
+          const remEl = document.getElementById('exp-remaining');
+          remEl.textContent = ui.formatCurrency(rem);
+          remEl.className = `font-display font-extrabold text-base ${rem < 0 ? 'text-rose-500' : 'text-emerald-500'}`;
+
+          if (!expenses.length) {
+            listEl.innerHTML = '<p class="text-center text-sm tm-muted py-6">No expenses logged yet for this trip.</p>';
+            return;
+          }
+
+          listEl.innerHTML = expenses
+            .map(
+              (ex) => `
+              <div class="tm-surface-muted border rounded-2xl p-3.5 flex items-center justify-between gap-3">
+                <div>
+                  <p class="text-sm font-bold tm-heading">${ui.escapeHtml(ex.title)}</p>
+                  <p class="text-xs tm-muted capitalize">${ui.escapeHtml(ex.category)} &bull; ${ui.formatDate(ex.expense_date)}</p>
+                </div>
+                <div class="flex items-center gap-3 shrink-0">
+                  <span class="font-extrabold text-sm tm-heading">${ui.formatCurrency(ex.amount)}</span>
+                  <button type="button" data-del-exp="${ex.id}" class="text-xs font-bold text-rose-500 hover:underline cursor-pointer">Delete</button>
+                </div>
+              </div>`
+            )
+            .join('');
+
+          listEl.querySelectorAll('[data-del-exp]').forEach((btn) => {
+            btn.addEventListener('click', async () => {
+              const ok = await ui.confirmDialog({
+                title: 'Delete Expense?',
+                message: 'Remove this expense record?',
+                confirmText: 'Delete',
+              });
+              if (!ok) return;
+              try {
+                await ui.apiFetch(`/api/expenses/${btn.dataset.delExp}`, { method: 'DELETE' });
+                ui.showToast('Expense deleted.', 'success');
+                await refreshExpenses(tripId);
+                await loadTrips();
+              } catch (err) {
+                ui.showToast(err.message, 'error');
+              }
+            });
+          });
+        } catch (err) {
+          listEl.innerHTML = `<p class="text-rose-500 text-sm">${ui.escapeHtml(err.message)}</p>`;
+        }
+      }
+
+      document.getElementById('add-expense-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const trip_id = document.getElementById('ex-trip-id').value;
+        const btn = document.getElementById('ex-add-btn');
+        ui.setButtonLoading(btn, true, 'Adding...');
+        try {
+          const res = await ui.apiFetch('/api/expenses', {
+            method: 'POST',
+            body: {
+              trip_id,
+              title: document.getElementById('ex-title').value.trim(),
+              category: document.getElementById('ex-category').value,
+              amount: Number(document.getElementById('ex-amount').value),
+              expense_date: document.getElementById('ex-date').value,
+            },
+          });
+          ui.showToast(res.message, 'success');
+          document.getElementById('ex-title').value = '';
+          document.getElementById('ex-amount').value = '';
+          await refreshExpenses(trip_id);
+          await loadTrips();
+        } catch (err) {
+          ui.showToast(err.message, 'error');
+        } finally {
+          ui.setButtonLoading(btn, false);
+        }
+      });
+
+      await loadTrips();
+    });
+  </script>
+</body>
+</html>

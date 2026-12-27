@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us | TripMate – Smart Travel Planner</title>
+  <meta name="description" content="Contact TripMate for travel planning support, feedback, or destination suggestions." />
+  <meta name="keywords" content="contact TripMate, travel support, feedback, destination suggestion" />
+  <meta property="og:title" content="Contact TripMate – Smart Travel Planner" />
+  <meta property="og:description" content="Send us a message and our team will get back to you soon." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/js/theme.js"></script>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="min-h-screen flex flex-col">
+  <header id="tm-navbar"></header>
+
+  <main class="flex-1">
+    <section class="relative overflow-hidden bg-slate-950 py-14 sm:py-16">
+      <img
+        src="https://commons.wikimedia.org/wiki/Special:FilePath/Gateway_of_India.jpg?width=1200"
+        alt="Gateway of India waterfront landmark in Mumbai"
+        class="absolute inset-0 w-full h-full object-cover opacity-35"
+        onerror="this.style.display='none';"
+      />
+      <div class="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-sky-950/80 to-teal-950/75"></div>
+      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 animate-fade-up">
+        <span class="inline-block px-3 py-1 rounded-full bg-teal-500/20 border border-teal-400/30 text-teal-200 text-xs font-bold uppercase tracking-wider">We're Here To Help</span>
+        <h1 class="mt-3 font-display text-3xl sm:text-5xl font-extrabold text-white">Contact Us</h1>
+        <p class="mt-2 text-sm sm:text-base text-slate-200 max-w-2xl">Have feedback, questions, or want to suggest a new destination? Send us a message directly.</p>
+      </div>
+    </section>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 -mt-7 relative z-10 pb-16">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7">
+        <div class="lg:col-span-4 space-y-4">
+          <div class="tm-surface border rounded-3xl p-6 sm:p-7 space-y-5 shadow-xl">
+            <h2 class="font-display text-xl font-extrabold tm-heading">Get in Touch</h2>
+            <p class="text-sm tm-muted leading-relaxed">All messages are stored safely in Supabase and reviewed by the TripMate Admin team.</p>
+            <div class="space-y-4 text-sm pt-2">
+              <div class="flex items-start gap-3">
+                <div class="w-10 h-10 rounded-xl bg-sky-500/15 text-sky-500 flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                </div>
+                <div><p class="font-bold tm-heading">Email</p><p class="tm-muted">support@tripmate.app</p></div>
+              </div>
+              <div class="flex items-start gap-3">
+                <div class="w-10 h-10 rounded-xl bg-teal-500/15 text-teal-500 flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                </div>
+                <div><p class="font-bold tm-heading">Phone</p><p class="tm-muted">+91 98765 43210</p></div>
+              </div>
+              <div class="flex items-start gap-3">
+                <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-500 flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                </div>
+                <div><p class="font-bold tm-heading">Location</p><p class="tm-muted">Bengaluru, Karnataka, India</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-8 tm-surface border rounded-3xl p-6 sm:p-9 shadow-xl">
+          <form id="contact-form" class="space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="c-name" class="block text-sm font-bold tm-heading mb-1.5">Full Name *</label>
+                <input id="c-name" type="text" required minlength="2" placeholder="Your name"
+                  class="tm-input w-full px-4 py-3 rounded-2xl border text-sm font-medium" />
+              </div>
+              <div>
+                <label for="c-email" class="block text-sm font-bold tm-heading mb-1.5">Email Address *</label>
+                <input id="c-email" type="email" required placeholder="you@example.com"
+                  class="tm-input w-full px-4 py-3 rounded-2xl border text-sm font-medium" />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="c-phone" class="block text-sm font-bold tm-heading mb-1.5">Contact Number (optional, 10 digits)</label>
+                <input id="c-phone" type="tel" maxlength="10" pattern="[0-9]{10}" inputmode="numeric" placeholder="9876543210"
+                  class="tm-input w-full px-4 py-3 rounded-2xl border text-sm font-medium" />
+              </div>
+              <div>
+                <label for="c-subject" class="block text-sm font-bold tm-heading mb-1.5">Subject *</label>
+                <input id="c-subject" type="text" required minlength="2" placeholder="How can we help?"
+                  class="tm-input w-full px-4 py-3 rounded-2xl border text-sm font-medium" />
+              </div>
+            </div>
+            <div>
+              <label for="c-message" class="block text-sm font-bold tm-heading mb-1.5">Message *</label>
+              <textarea id="c-message" rows="5" required minlength="5" placeholder="Write your message here..."
+                class="tm-input w-full px-4 py-3 rounded-2xl border text-sm font-medium"></textarea>
+            </div>
+            <button type="submit" id="contact-submit" class="tm-btn-primary px-7 py-3.5 rounded-2xl text-sm font-extrabold cursor-pointer">
+              Send Message
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="tm-footer"></footer>
+  <script src="/js/api.js"></script>
+  <script src="/js/components.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      const ui = window.TripMateUI;
+      const phoneInput = document.getElementById('c-phone');
+      phoneInput.addEventListener('input', () => {
+        phoneInput.value = phoneInput.value.replace(/\D/g, '').slice(0, 10);
+      });
+
+      const user = await window.TripMateAuth.loadUser();
+      if (user) {
+        document.getElementById('c-name').value = user.name || '';
+        document.getElementById('c-email').value = user.email || '';
+        document.getElementById('c-phone').value = user.contact_number || '';
+      }
+
+      document.getElementById('contact-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById('contact-submit');
+        ui.setButtonLoading(btn, true, 'Sending...');
+        try {
+          const res = await ui.apiFetch('/api/contact', {
+            method: 'POST',
+            body: {
+              name: document.getElementById('c-name').value.trim(),
+              email: document.getElementById('c-email').value.trim(),
+              contact_number: document.getElementById('c-phone').value.trim(),
+              subject: document.getElementById('c-subject').value.trim(),
+              message: document.getElementById('c-message').value.trim(),
+            },
+          });
+          ui.showToast(res.message, 'success');
+          e.target.reset();
+        } catch (err) {
+          ui.showToast(err.message, 'error');
+        } finally {
+          ui.setButtonLoading(btn, false);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
