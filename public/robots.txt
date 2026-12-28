@@ -6,4 +6,4 @@ Disallow: /my-trips
 Disallow: /favourites
 Disallow: /api/
 
-Sitemap: https://your-tripmate-app.vercel.app/sitemap.xml
+Sitemap: https://darsh-tripmate.vercel.app/sitemap.xml
